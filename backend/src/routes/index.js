@@ -3,6 +3,7 @@ const { analyzeProfile, isValidNonNegativeNumber } = require('../services/profil
 const { calculatePortfolioMetrics } = require('../services/portfolioService');
 const { generateRecommendations } = require('../services/recommendationService');
 const { simulateCompoundInterest } = require('../services/simulationService');
+const { askChatbot } = require('../services/chatbotService');
 const portfolioRoutes = require('./portfolioRoutes');
 
 const router = express.Router();
@@ -116,6 +117,19 @@ router.post('/api/compound-interest', (req, res, next) => {
     });
 
     res.json(simulation);
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.post('/api/chatbot', async (req, res, next) => {
+  try {
+    const answer = await askChatbot({
+      messages: req.body.messages || [],
+      context: req.body.context || {},
+    });
+
+    res.json({ answer });
   } catch (error) {
     next(error);
   }

@@ -1,0 +1,150 @@
+RELATORIO COMPLETO DE FUNCIONALIDADES - FMP INVEST
+Data de atualizacao: 15/06/2026
+
+1. Visao geral
+O FMP Invest e um MVP academico para apoiar investidores iniciantes no controle financeiro, cadastro de ativos, analise de carteira, simulacao de juros compostos e geracao de recomendacoes automaticas.
+Nesta versao, o sistema tambem possui chatbot de suporte integrado a API da OpenAI, com contexto de perfil, metricas e ativos cadastrados.
+
+2. Funcionalidades disponiveis
+
+2.1 Health check
+Rota: GET /health
+Objetivo: confirmar que o backend esta ativo.
+Saida esperada: JSON com status "ok" e nome do servico.
+
+2.2 Analise de perfil do investidor
+Rota: POST /api/profile-analysis
+Servico: src/services/profileService.js
+Entrada: nome, idade, renda, gastos, aporte, reserva, objetivo, prazo e preferencias de risco/conhecimento/liquidez.
+Saida: taxa de investimento, renda disponivel, taxa de gastos, perfil sugerido, pontuacao do investidor, status da reserva de emergencia e diagnosticos.
+Regras importantes:
+- nome, idade, renda, objetivo e prazo sao obrigatorios;
+- valores monetarios nao podem ser negativos;
+- renda mensal deve ser maior que zero;
+- reserva de emergencia e medida em meses de gasto.
+
+2.3 Cadastro e persistencia de ativos
+Rotas:
+- GET /api/portfolio/assets
+- POST /api/portfolio/assets
+- PUT /api/portfolio/assets/:id
+- DELETE /api/portfolio/assets/:id
+- DELETE /api/portfolio/assets
+Servico: src/services/portfolioStorageService.js
+Persistencia: backend/data/portfolio.json
+Objetivo: registrar, listar, editar e remover ativos da carteira.
+Validacoes principais:
+- categoria, nome e risco sao obrigatorios nas rotas persistentes;
+- valor investido deve ser maior que zero;
+- os campos complementares sao usados pela interface para calculo, diagnostico e exibicao da carteira.
+
+2.4 Metricas da carteira
+Rota: POST /api/portfolio-metrics
+Servico: src/services/portfolioService.js
+Objetivo: calcular qualidade estrutural da carteira.
+Saida: valor total, quantidade de ativos, quantidade de tipos, concentracao maxima, percentuais por risco/liquidez/renda fixa e score de 0 a 100.
+Uso no app: alimenta indicadores, diagnostico de diversificacao e recomendacoes.
+
+2.5 Recomendacoes automaticas
+Rota: POST /api/recommendations
+Servico: src/services/recommendationService.js
+Objetivo: gerar orientacoes com base no perfil e nas metricas da carteira.
+Exemplos de alertas:
+- reserva de emergencia baixa;
+- taxa de investimento abaixo de 10%;
+- gastos acima de 80% da renda;
+- baixa diversificacao;
+- concentracao acima de 50% em um ativo;
+- desalinhamento entre perfil conservador e risco alto;
+- baixa liquidez com reserva insuficiente.
+
+2.6 Simulador de juros compostos
+Rota: POST /api/compound-interest
+Servico: src/services/simulationService.js
+Objetivo: projetar crescimento financeiro com valor inicial, aporte mensal, taxa mensal, prazo e meta.
+Saida: valor final, total aportado, rendimento estimado, diferenca para a meta e indicador de meta atingida.
+Validacoes:
+- valores numericos devem ser nao negativos;
+- quantidade de meses deve ser inteiro maior que zero.
+BDD: esta funcionalidade e validada dentro da jornada completa em `features/jornada_usuario_fmpinvest.feature`.
+Observacao atualizada: o BDD cobre a simulacao junto do fluxo completo do usuario, incluindo perfil, carteira, metricas, recomendacoes e chatbot.
+
+2.7 Frontend em pagina unica
+Arquivos:
+- frontend/index.html
+- frontend/app.js
+- frontend/styles.css
+Secoes: visao geral, perfil financeiro, cadastro de ativos, carteira, metricas, graficos, simulador, recomendacoes e suporte com chatbot de IA.
+Integra com o backend por chamadas HTTP para as rotas listadas neste relatorio.
+O chat possui identificacao visual de usuario e bot, historico curto de conversa, indicador de digitacao do usuario e animacao enquanto o assistente aguarda a resposta da API.
+
+2.8 Chatbot de suporte
+Rota: POST /api/chatbot
+Servico: src/services/chatbotService.js
+Configuracao: variaveis `OPENAI_API_KEY` e `OPENAI_MODEL` no arquivo `backend/.env`.
+Objetivo: responder duvidas do usuario sobre perfil, carteira, risco, diversificacao, liquidez, score, recomendacoes e simulacoes.
+Funcionamento:
+- o frontend envia a pergunta e um historico curto da conversa;
+- o backend monta um prompt de sistema com contexto de perfil, metricas e ativos;
+- a chamada externa para a OpenAI acontece apenas no backend, sem expor a chave no navegador;
+- a interface exibe avatar para usuario e bot, mensagem de digitacao do usuario e animacao de digitacao do assistente.
+Validacoes:
+- se `OPENAI_API_KEY` nao estiver configurada, o backend retorna erro orientando a configurar a chave;
+- mensagens vazias sao recusadas;
+- respostas vazias da API sao tratadas como erro.
+
+3. Testes automatizados
+
+3.1 Jest
+Comando: npm test
+Escopo: testes unitarios dos servicos principais.
+Suites:
+- profileService.test.js
+- portfolioService.test.js
+- simulationService.test.js
+- recommendationService.test.js
+
+3.2 Jest com cobertura
+Comando: npm run test:coverage
+Relatorio HTML: coverage/lcov-report/index.html
+Relatorio TXT detalhado: relatorio_ultra_completo.txt
+Resultado final validado: 4 suites aprovadas, 23 testes aprovados, cobertura geral de 83,41% statements, 64,16% branches, 100% funcoes e 89,82% linhas.
+
+3.3 BDD com Cucumber.js
+Comando: npm run test:bdd
+Arquivos:
+- features/jornada_usuario_fmpinvest.feature
+- features/step_definitions/jornada_usuario_fmpinvest.steps.js
+Objetivo: validar comportamento esperado pelo usuario usando Gherkin em uma jornada completa pelo sistema.
+Jornada coberta:
+- preenchimento do perfil financeiro;
+- cadastro de carteira diversificada;
+- persistencia, edicao e remocao de ativo;
+- calculo de metricas;
+- dados usados pelos graficos;
+- geracao de recomendacoes;
+- simulacao de meta financeira;
+- uso do chatbot com contexto de perfil, metricas e ativos;
+- erros de perfil sem nome, carteira concentrada, baixa liquidez e periodo invalido.
+Resultado final validado: 9 cenarios aprovados e 56 steps aprovados.
+
+4. Analise imparcial de qualidade
+
+Pontos fortes:
+- regras de negocio separadas em servicos testaveis;
+- testes unitarios cobrindo as funcionalidades centrais;
+- simulador com validacoes claras;
+- recomendacoes baseadas em regras explicitas;
+- frontend simples integrado ao backend;
+- chatbot de suporte integrado a OpenAI com tratamento de chave ausente;
+- BDD cobrindo caminho feliz completo com persistencia, edicao, remocao, simulacao e chatbot.
+
+Limitacoes:
+- persistencia em arquivo JSON, sem banco de dados;
+- nao ha autenticacao ou separacao por usuario;
+- chatbot depende de chave valida da OpenAI e conexao com a internet;
+- cobertura de branches pode ser melhorada em profileService e portfolioService;
+- BDD agora cobre a jornada principal do usuario de forma detalhada, incluindo dados de perfil, tabela de ativos, persistencia, edicao, remocao, metricas numericas, recomendacoes, simulacao, chatbot e cenarios de erro. Ainda pode evoluir para cenarios baseados diretamente em chamadas HTTP das rotas Express.
+
+5. Conclusao
+O projeto possui base funcional coerente com o escopo academico. O BDD atualizado melhora a documentacao executavel e segue a estrutura pedida na aula, agora com uma jornada completa e detalhada do usuario usando todas as funcionalidades principais, incluindo o chatbot integrado a OpenAI. Para evolucao, recomenda-se ampliar cobertura de branches nos servicos com regras condicionais e, futuramente, executar cenarios BDD tambem contra as rotas HTTP.

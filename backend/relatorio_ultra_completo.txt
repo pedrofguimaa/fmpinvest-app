@@ -1,53 +1,119 @@
+RELATORIO DETALHADO DE TESTES JEST - FMP INVEST
+Data de atualizacao: 12/06/2026
 
-> fmpinvest-backend@1.0.0 test
-> jest --runInBand --verbose --coverage --no-color
+1. Objetivo do relatorio
+Registrar de forma detalhada os testes unitarios do backend, os servicos cobertos, os criterios avaliados e a leitura critica da cobertura. Este arquivo complementa a saida do terminal e deve ser usado como evidencia textual da suite Jest.
 
-PASS tests/profileService.test.js
-  profileService
-    √ analisa perfil com dados validos (3 ms)
-    √ perfil conservador severo
-    √ perfil conservador moderado
-    √ perfil moderado
-    √ perfil medio-alto risco (1 ms)
-    √ perfil alto risco
-    √ pontuacao fica entre 1 e 50
-    √ suporta multipla escolha de investimentos confortaveis (1 ms)
+2. Ambiente de teste
+Projeto: fmpinvest-backend
+Framework: Jest
+Comando principal: npm test
+Comando com cobertura: npm run test:coverage
+Execucao serial: --runInBand
+Relatorio HTML de cobertura: coverage/lcov-report/index.html
 
-PASS tests/portfolioService.test.js
-  portfolioService
-    √ calcula metricas completas da carteira (2 ms)
-    √ score baixo para carteira com um ativo
-    √ carteira concentrada perde pontos (1 ms)
-    √ carteira com boa diversificacao tende a score maior
-    √ score fica entre 0 e 100
+3. Suites avaliadas
 
-PASS tests/simulationService.test.js
-  simulationService
-    √ calcula com valor inicial e aporte mensal (1 ms)
-    √ calcula corretamente com taxa zero
-    √ erro para valores negativos (6 ms)
-    √ erro para meses igual a zero
+3.1 profileService.test.js
+Servico testado: src/services/profileService.js
+Responsabilidade: analisar perfil financeiro e comportamental do investidor.
+Casos cobertos:
+- analise de perfil com dados validos;
+- perfil conservador severo;
+- perfil conservador moderado;
+- perfil moderado;
+- perfil medio-alto risco;
+- perfil alto risco;
+- garantia de pontuacao entre 1 e 50;
+- suporte a multipla escolha de investimentos confortaveis.
+Risco validado: classificacao incorreta do investidor e pontuacao fora dos limites esperados.
 
-PASS tests/recommendationService.test.js
-  recommendationService
-    √ retorna recomendacao quando nao ha ativos (1 ms)
-    √ recomendacao para carteira com apenas um ativo e baixa diversificacao
-    √ recomendacao para carteira desalinhada com perfil conservador (1 ms)
-    √ recomendacao para excesso de risco alto
-    √ recomendacao para baixa liquidez com reserva insuficiente
-    √ recomendacao positiva para carteira bem estruturada
+3.2 portfolioService.test.js
+Servico testado: src/services/portfolioService.js
+Responsabilidade: calcular metricas, concentracao, diversificacao, risco e score da carteira.
+Casos cobertos:
+- calculo de metricas completas da carteira;
+- score baixo para carteira com apenas um ativo;
+- penalizacao de carteira concentrada;
+- tendencia de score maior para boa diversificacao;
+- garantia de score entre 0 e 100.
+Risco validado: diagnostico incorreto da qualidade da carteira.
 
---------------------------|---------|----------|---------|---------|-------------------
-File                      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
---------------------------|---------|----------|---------|---------|-------------------
-All files                 |   83.41 |    64.16 |     100 |   89.82 |                   
- portfolioService.js      |   85.71 |    62.24 |     100 |      90 | 3,83,85-86,88-89  
- profileService.js        |   77.21 |    56.25 |     100 |   89.83 | 16,23-27,49,81    
- recommendationService.js |   83.33 |       80 |     100 |   83.33 | 6,10,14,36,53     
- simulationService.js     |     100 |      100 |     100 |     100 |                   
---------------------------|---------|----------|---------|---------|-------------------
+3.3 simulationService.test.js
+Servico testado: src/services/simulationService.js
+Responsabilidade: simular juros compostos com valor inicial, aporte mensal, taxa, periodo e meta.
+Casos cobertos:
+- calculo com valor inicial e aporte mensal;
+- calculo com taxa zero;
+- erro para valores negativos;
+- erro para meses igual a zero.
+Risco validado: projecao financeira incorreta ou aceite de entrada invalida.
+
+3.4 recommendationService.test.js
+Servico testado: src/services/recommendationService.js
+Responsabilidade: gerar recomendacoes automaticas a partir do perfil e da carteira.
+Casos cobertos:
+- recomendacao quando nao ha ativos;
+- recomendacao para baixa diversificacao;
+- recomendacao para carteira desalinhada com perfil conservador;
+- recomendacao para excesso de risco alto;
+- recomendacao para baixa liquidez com reserva insuficiente;
+- recomendacao positiva para carteira bem estruturada.
+Risco validado: ausencia de alerta para situacoes financeiras relevantes.
+
+4. Resultado esperado da suite
+Suites esperadas: 4
+Testes esperados: 23
+Snapshots esperados: 0
+Status esperado: todos os testes passando
+
+Resultado final validado em terminal:
 Test Suites: 4 passed, 4 total
-Tests:       23 passed, 23 total
-Snapshots:   0 total
-Time:        0.711 s, estimated 4 s
-Ran all test suites.
+Tests: 23 passed, 23 total
+Snapshots: 0 total
+Time: 1.449 s
+Status: aprovado
+
+5. Cobertura registrada na execucao final
+Statements: 83,41%
+Branches: 64,16%
+Functions: 100%
+Lines: 89,82%
+
+Detalhamento por arquivo:
+- portfolioService.js: 85,71% statements, 62,24% branches, 100% functions, 90% lines.
+- profileService.js: 77,21% statements, 56,25% branches, 100% functions, 89,83% lines.
+- recommendationService.js: 83,33% statements, 80% branches, 100% functions, 83,33% lines.
+- simulationService.js: 100% statements, 100% branches, 100% functions, 100% lines.
+
+Leitura critica:
+- A cobertura de funcoes e excelente porque todos os servicos principais sao exercitados.
+- A cobertura de linhas e boa para o escopo academico atual.
+- A cobertura de branches ainda pode melhorar, principalmente em profileService e portfolioService, pois esses arquivos possuem muitas regras condicionais.
+- O BDD foi ampliado para cobrir a jornada principal do usuario, pois validar apenas o simulationService era simples demais para representar o comportamento completo do sistema.
+
+6. Relacao entre Jest e BDD
+Jest valida a regra tecnica em nivel de servico.
+Cucumber/BDD valida o comportamento esperado pelo usuario em linguagem natural.
+Os dois tipos de teste se complementam: Jest da confianca tecnica, BDD documenta criterio de aceite.
+
+7. Comandos para gerar evidencias
+
+Executar testes unitarios:
+npm test
+
+Executar testes unitarios com cobertura:
+npm run test:coverage
+
+Executar BDD:
+npm run test:bdd
+
+8. Resultado BDD complementar
+Cucumber.js foi adicionado para documentacao executavel em Gherkin.
+Arquivo feature: features/jornada_usuario_fmpinvest.feature
+Arquivo de steps: features/step_definitions/jornada_usuario_fmpinvest.steps.js
+Escopo: jornada completa e detalhada com perfil, carteira, persistencia, edicao, remocao, metricas numericas, recomendacoes, simulacao, chatbot e erros.
+Resultado final: 9 cenarios aprovados e 56 steps aprovados.
+
+9. Conclusao
+A suite Jest cobre as regras centrais do backend: perfil, carteira, simulacao e recomendacoes. O relatorio foi detalhado para deixar claro o que cada suite prova, quais riscos reduz e onde ainda existem oportunidades de melhoria.

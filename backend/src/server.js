@@ -1,7 +1,10 @@
 ﻿const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const { loadEnvFile } = require('./config/env');
 const routes = require('./routes');
+
+loadEnvFile();
 
 const app = express();
 const PORT = process.env.PORT || 3000;

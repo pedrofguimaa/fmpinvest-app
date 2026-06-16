@@ -6,13 +6,16 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node src/server.js",
-    "test": "jest --runInBand"
+    "test": "jest --runInBand",
+    "test:coverage": "jest --runInBand --verbose --coverage --no-color",
+    "test:bdd": "cucumber-js"
   },
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^4.19.2"
   },
   "devDependencies": {
+    "@cucumber/cucumber": "^11.2.0",
     "jest": "^30.4.2"
   }
 }
