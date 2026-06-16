@@ -22,6 +22,7 @@ const state = {
   portfolioMetrics: null,
   recommendations: [],
   concentrationChartView: 'bar',
+  chatbotMessages: [],
 };
 
 const chartsCarteira = {
@@ -286,6 +287,151 @@ async function requestApi(endpoint, options = {}) {
   if (!isJson) throw new Error(`Resposta invalida da API (${response.status}).`);
   const data = payload;
   return data;
+}
+
+function montarContextoChatbot() {
+  return {
+    profile: state.perfilInvestidor,
+    metrics: state.portfolioMetrics,
+    assets: state.assets.map((asset) => ({
+      name: asset.name,
+      type: asset.type,
+      value: asset.value,
+      risk: asset.risk,
+      liquidity: asset.liquidity,
+      objective: asset.objective,
+    })),
+  };
+}
+
+function adicionarMensagemChatbot(role, content) {
+  const messages = document.getElementById('chatbotMessages');
+  if (!messages) return;
+
+  const row = document.createElement('div');
+  row.className = `chatbot-message-row ${role}`;
+
+  const avatar = document.createElement('div');
+  avatar.className = `chatbot-avatar ${role}`;
+  avatar.setAttribute('aria-hidden', 'true');
+  avatar.innerHTML = '<span></span>';
+
+  const bubble = document.createElement('div');
+  bubble.className = `chatbot-message ${role}`;
+  bubble.textContent = content;
+
+  if (role === 'user') {
+    row.appendChild(bubble);
+    row.appendChild(avatar);
+  } else {
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+  }
+
+  messages.appendChild(row);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function criarIndicadorDigitacaoChatbot(role, label) {
+  const messages = document.getElementById('chatbotMessages');
+  if (!messages) return null;
+
+  const existente = document.getElementById(`chatbotTyping-${role}`);
+  if (existente) {
+    messages.scrollTop = messages.scrollHeight;
+    return existente;
+  }
+
+  const row = document.createElement('div');
+  row.id = `chatbotTyping-${role}`;
+  row.className = `chatbot-message-row chatbot-typing-row ${role}`;
+
+  const avatar = document.createElement('div');
+  avatar.className = `chatbot-avatar ${role}`;
+  avatar.setAttribute('aria-hidden', 'true');
+  avatar.innerHTML = '<span></span>';
+
+  const bubble = document.createElement('div');
+  bubble.className = `chatbot-message chatbot-typing ${role}`;
+  bubble.innerHTML = `
+    <span class="chatbot-typing-label">${label}</span>
+    <span class="chatbot-typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  `;
+
+  if (role === 'user') {
+    row.appendChild(bubble);
+    row.appendChild(avatar);
+  } else {
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+  }
+
+  messages.appendChild(row);
+  messages.scrollTop = messages.scrollHeight;
+  return row;
+}
+
+function removerIndicadorDigitacaoChatbot(role) {
+  document.getElementById(`chatbotTyping-${role}`)?.remove();
+}
+
+function atualizarDigitacaoUsuarioChatbot() {
+  const input = document.getElementById('chatbotInput');
+  if (input?.value.trim()) {
+    criarIndicadorDigitacaoChatbot('user', 'Voce esta digitando');
+    return;
+  }
+  removerIndicadorDigitacaoChatbot('user');
+}
+
+function inicializarChatbot() {
+  const messages = document.getElementById('chatbotMessages');
+  if (!messages || messages.dataset.initialized === 'true') return;
+
+  messages.dataset.initialized = 'true';
+  adicionarMensagemChatbot('assistant', 'Ola! Posso ajudar com duvidas sobre sua carteira, perfil de investidor, metricas, score ou simulacoes.');
+}
+
+async function enviarMensagemChatbot(event) {
+  event.preventDefault();
+  const input = document.getElementById('chatbotInput');
+  const status = document.getElementById('chatbotStatus');
+  const submit = document.getElementById('chatbotSubmit');
+  const pergunta = String(input?.value || '').trim();
+  if (!pergunta) return;
+
+  removerIndicadorDigitacaoChatbot('user');
+  state.chatbotMessages.push({ role: 'user', content: pergunta });
+  adicionarMensagemChatbot('user', pergunta);
+  input.value = '';
+  if (submit) {
+    submit.disabled = true;
+    submit.textContent = 'Enviando...';
+  }
+  if (status) setMessage(status, '');
+  criarIndicadorDigitacaoChatbot('assistant', 'Assistente esta digitando');
+
+  try {
+    const data = await postData('/api/chatbot', {
+      messages: state.chatbotMessages,
+      context: montarContextoChatbot(),
+    });
+    const resposta = data.answer || 'Nao consegui gerar uma resposta agora.';
+    state.chatbotMessages.push({ role: 'assistant', content: resposta });
+    state.chatbotMessages = state.chatbotMessages.slice(-10);
+    removerIndicadorDigitacaoChatbot('assistant');
+    adicionarMensagemChatbot('assistant', resposta);
+  } catch (error) {
+    state.chatbotMessages.pop();
+    if (status) setMessage(status, error.message, 'error');
+  } finally {
+    removerIndicadorDigitacaoChatbot('assistant');
+    if (submit) {
+      submit.disabled = false;
+      submit.textContent = 'Enviar';
+    }
+    input?.focus();
+  }
 }
 
 function renderizarPerfil() {
@@ -1497,9 +1643,9 @@ function renderizarCamposCripto(container) {
       <div class="asset-entry-section">
         <div class="asset-entry-section-title"><strong>Compra</strong><span>Use o preco medio em reais e custos da operacao.</span></div>
         <label>Data da compra<input id="assetPurchaseDate" type="date" value="${hoje}" required /></label>
-        <label>Quantidade<input id="assetQuantity" type="number" min="0.00000001" step="0.00000001" required /></label>
-        <label>Preco em R$<input id="assetUnitPrice" type="number" min="0.01" step="0.01" required /></label>
-        <label>Outros custos<input id="assetOtherCosts" type="number" min="0" step="0.01" value="0" /></label>
+        <label>Quantidade<input id="assetQuantity" type="text" inputmode="decimal" placeholder="Ex: 0,005" required /></label>
+        <label>Preco em R$<input id="assetUnitPrice" type="text" inputmode="decimal" placeholder="Ex: 350000,00" required /></label>
+        <label>Outros custos<input id="assetOtherCosts" type="text" inputmode="decimal" value="0" /></label>
       </div>
       <div class="asset-entry-summary">
         <label>Valor total<input id="assetTotalValueDisplay" type="text" value="${formatCurrency(0)}" disabled /><input id="assetValue" type="hidden" value="0" /></label>
@@ -1525,9 +1671,9 @@ function renderizarCamposCripto(container) {
 }
 
 function calcularValorTotalCripto() {
-  const quantidade = Number(document.getElementById('assetQuantity')?.value || 0);
-  const precoUnitario = Number(document.getElementById('assetUnitPrice')?.value || 0);
-  const outrosCustos = Number(document.getElementById('assetOtherCosts')?.value || 0);
+  const quantidade = lerNumeroCripto('assetQuantity');
+  const precoUnitario = lerNumeroCripto('assetUnitPrice');
+  const outrosCustos = lerNumeroCripto('assetOtherCosts');
   const total = (quantidade * precoUnitario) + outrosCustos;
 
   const totalDisplay = document.getElementById('assetTotalValueDisplay');
@@ -1535,6 +1681,17 @@ function calcularValorTotalCripto() {
   if (totalDisplay) totalDisplay.value = formatCurrency(Number.isFinite(total) ? total : 0);
   if (totalHidden) totalHidden.value = String(Number.isFinite(total) ? total : 0);
   return Number.isFinite(total) ? total : 0;
+}
+
+function lerNumeroCripto(id, fallback = 0) {
+  const raw = String(document.getElementById(id)?.value || '').trim();
+  if (raw === '') return fallback;
+  const normalizado = raw
+    .replace(/[R$\s]/g, '')
+    .replace(/\.(?=\d{3}(\D|$))/g, '')
+    .replace(',', '.');
+  const value = Number(normalizado);
+  return Number.isFinite(value) ? value : fallback;
 }
 
 function validarCripto(dados) {
@@ -1554,9 +1711,9 @@ function montarAtivoCripto(base, getValue, getNumber) {
   const cryptoAsset = getValue('assetCryptoName');
   const cryptoCustomName = getValue('assetCryptoCustomName');
   const nomeFinal = cryptoAsset === 'Outra' ? cryptoCustomName : cryptoAsset;
-  const quantity = getNumber('assetQuantity');
-  const unitPrice = getNumber('assetUnitPrice');
-  const otherCosts = Number(document.getElementById('assetOtherCosts')?.value || 0);
+  const quantity = lerNumeroCripto('assetQuantity');
+  const unitPrice = lerNumeroCripto('assetUnitPrice');
+  const otherCosts = lerNumeroCripto('assetOtherCosts');
   const total = calcularValorTotalCripto();
   const purchaseDate = getValue('assetPurchaseDate');
   const objective = getValue('assetObjective');
@@ -1576,8 +1733,10 @@ function montarAtivoCripto(base, getValue, getNumber) {
     value: total,
     valorInvestido: total,
     quantity,
+    unitPrice,
     averagePrice: unitPrice,
     precoUnitario: unitPrice,
+    otherCosts,
     outrosCustos: otherCosts,
     purchaseDate,
     dataCompra: purchaseDate,
@@ -1604,8 +1763,6 @@ function formatarDetalhesCripto(ativo) {
 
 function validarAtivoPorCategoria(categoria, dados) {
   if (!categoria) return 'Selecione uma categoria de ativo.';
-  if (!dados.name) return 'Nome do ativo e obrigatorio.';
-  if (!(dados.value > 0)) return 'Valor investido deve ser maior que zero.';
 
   if (categoria === 'acoes') {
     return validarAcoes(dados);
@@ -1622,6 +1779,9 @@ function validarAtivoPorCategoria(categoria, dados) {
   if (categoria === 'fundos imobiliarios') {
     return validarFiis(dados);
   }
+
+  if (!dados.name) return 'Nome do ativo e obrigatorio.';
+  if (!(dados.value > 0)) return 'Valor investido deve ser maior que zero.';
 
   return null;
 }
@@ -2981,6 +3141,10 @@ document.addEventListener('click', (event) => {
 });
 
 document.getElementById('btnEditarPerfil')?.addEventListener('click', renderizarEditorPerfil);
+document.getElementById('chatbotForm')?.addEventListener('submit', enviarMensagemChatbot);
+document.getElementById('chatbotInput')?.addEventListener('input', atualizarDigitacaoUsuarioChatbot);
+document.getElementById('chatbotInput')?.addEventListener('blur', () => removerIndicadorDigitacaoChatbot('user'));
+inicializarChatbot();
 
 document.getElementById('simulationForm').addEventListener('submit', async (event) => {
   event.preventDefault();

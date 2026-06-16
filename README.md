@@ -1,139 +1,42 @@
 # FMP Invest
 
-MVP acadêmico para controle de perfil financeiro e carteira de investimentos de iniciantes.
+MVP academico para controle de perfil financeiro e carteira de investimentos de iniciantes.
 
-## Sprint 1 — Pré-Projeto
+O projeto combina uma SPA em HTML, CSS e JavaScript puro com backend Node.js/Express. A aplicacao permite analisar perfil financeiro, cadastrar ativos, calcular metricas da carteira, gerar recomendacoes, simular metas com juros compostos e usar um chatbot de suporte integrado a API da OpenAI.
 
-A Sprint 1 definiu a base do projeto, incluindo problema, solução proposta, público-alvo, tecnologias previstas, riscos iniciais e escopo planejado para evolução.
-
-### Integrantes do grupo
+## Integrantes
 
 | Nome | RA | Curso | GitHub |
 | --- | --- | --- | --- |
-| Felipe de Menezes Sternadt dos Santos | 10723113315 | Sistemas de Informação | <https://github.com/Felipe-sternadt> |
-| Matheus Subtil de Oliveira | 10723112274 | Sistemas de Informação | <https://github.com/MSdOliveira> |
-| Guilherme Van der Laan Dilli Rosa | 1072316305 | Sistemas de Informação | <https://github.com/Guivander> |
-| Pedro Ferreira Guimarães | 10723111619 | Sistemas de Informação | <https://github.com/pedrofguimaa> |
-
-### Repositório e tecnologias previstas
-
-- Repositório: <https://github.com/pedrofguimaa/fmpinvest-app>
-- Tecnologias previstas: HTML, CSS, JavaScript, Node.js, Express e API ChatGPT.
-
-### Canvas do projeto
-
-Problema:
-
-Investidores iniciantes não possuem controle estruturado da própria carteira e não conseguem avaliar métricas como risco, diversificação e qualidade dos investimentos, resultando em decisões financeiras pouco embasadas.
-
-Solução proposta:
-
-Desenvolver uma plataforma web de controle de investimentos que permite registrar renda, aportes mensais e ativos, calcular automaticamente métricas da carteira, como score, risco e diversificação, e gerar recomendações baseadas em regras implementadas no backend. O projeto também prevê um chatbot integrado para suporte ao usuário.
-
-Usuários-alvo:
-
-- Investidores iniciantes.
-- Estudantes interessados em finanças pessoais.
-- Jovens adultos organizando sua vida financeira.
-- Usuários que não utilizam ferramentas profissionais de investimento.
-
-Diferenciais planejados:
-
-- Motor próprio de análise financeira implementado no backend.
-- Sistema de score da carteira baseado em regras quantitativas testáveis.
-- Simulador de crescimento com juros compostos.
-- Geração automática de recomendações com base em dados do usuário.
-- Arquitetura com separação entre lógica e interface.
-- Testes unitários cobrindo regras de negócio.
-- Relatórios automatizados de cobertura de testes.
-- Integração com chatbot via API apenas para suporte, sem interferência na lógica principal.
-
-Riscos e incertezas identificados:
-
-- Definição adequada das regras de cálculo do score da carteira.
-- Complexidade na implementação das regras de recomendação.
-- Integração e tratamento de respostas da API do chatbot.
-- Garantia de cobertura de testes suficiente desde as primeiras sprints.
-- Coordenação da equipe no uso de versionamento, incluindo branches, merges e commits.
-
-### Escopo inicial previsto para a Sprint 2
-
-| Funcionalidade | Testável como? |
-| --- | --- |
-| Cálculo da taxa de investimento mensal | Teste unitário validando o cálculo com diferentes cenários, como renda, valores negativos e valores válidos. |
-| Cálculo do score da carteira | Teste unitário validando regras de diversificação e limite de concentração por ativo. |
-| Simulador de juros compostos | Teste unitário comparando o resultado com valores matematicamente esperados para diferentes períodos e taxas. |
-
-## Sprint 2 — Relatório de Evolução
-
-Na Sprint 2, o projeto evoluiu de uma estrutura inicial para um fluxo principal funcional, com backend, frontend, persistência local, testes automatizados e uso organizado de controle de versão.
-
-Entregas implementadas nesta sprint:
-
-- Fluxo principal da aplicação funcionando.
-- Análise de perfil do investidor com critérios financeiros e comportamentais.
-- Cadastro, listagem e remoção de ativos da carteira.
-- Persistência dos ativos em arquivo JSON local.
-- Cálculo automático de métricas da carteira.
-- Geração de score da carteira de 0 a 100.
-- Recomendações automáticas com base no perfil e na composição da carteira.
-- Simulador de juros compostos com aporte mensal, taxa e meta financeira.
-- Interface web em página única, integrada ao backend.
-- Testes unitários automatizados com Jest para as principais regras de negócio.
-- Histórico de commits, branches e pull requests organizados no GitHub.
+| Felipe de Menezes Sternadt dos Santos | 10723113315 | Sistemas de Informacao | <https://github.com/Felipe-sternadt> |
+| Matheus Subtil de Oliveira | 10723112274 | Sistemas de Informacao | <https://github.com/MSdOliveira> |
+| Guilherme Van der Laan Dilli Rosa | 1072316305 | Sistemas de Informacao | <https://github.com/Guivander> |
+| Pedro Ferreira Guimaraes | 10723111619 | Sistemas de Informacao | <https://github.com/pedrofguimaa> |
 
 ## Funcionalidades atuais
 
-- Análise de perfil do investidor (financeiro + comportamental).
-- Cadastro detalhado de ativos com persistência em arquivo JSON.
-- Carteira com atualização imediata e remoção de ativos.
-- Métricas automáticas da carteira com score de 0 a 100.
-- Recomendações automáticas com base no perfil e carteira.
-- Simulador de juros compostos com meta financeira.
-- Placeholder de chatbot de suporte (sem integração real).
+- Analise de perfil do investidor com dados financeiros e comportamentais.
+- Cadastro detalhado de ativos com persistencia local em arquivo JSON.
+- Carteira com listagem, edicao, remocao e atualizacao imediata.
+- Metricas automaticas de diversificacao, concentracao, risco, liquidez e score de 0 a 100.
+- Graficos de alocacao, renda fixa versus renda variavel, concentracao, risco, liquidez e aportes.
+- Recomendacoes automaticas baseadas no perfil e na composicao da carteira.
+- Simulador de juros compostos com valor inicial, aporte mensal, taxa, prazo e meta financeira.
+- Chatbot de suporte com API da OpenAI, contexto da carteira/perfil, avatares de usuario/bot e animacao de digitacao.
+- Testes unitarios com Jest e testes BDD com Cucumber.js.
 
-## Backend (Node.js + Express)
+## Tecnologias
 
-Rotas:
-
-- `GET /health`
-- `GET /api/portfolio/assets`
-- `POST /api/portfolio/assets`
-- `DELETE /api/portfolio/assets/:id`
-- `DELETE /api/portfolio/assets` (limpeza total opcional)
-- `POST /api/profile-analysis`
-- `POST /api/portfolio-metrics`
-- `POST /api/recommendations`
-- `POST /api/compound-interest`
-
-Serviços principais:
-
-- `services/profileService.js`
-- `services/portfolioService.js`
-- `services/portfolioStorageService.js`
-- `services/recommendationService.js`
-- `services/simulationService.js`
-
-Persistência local:
-
-- Arquivo: `backend/data/portfolio.json`
-- Formato: lista JSON de ativos
-- Uso atual: simulação de repositório simples para projeto acadêmico
-
-## Frontend (HTML, CSS, JS puro)
-
-Página única com seções:
-
-- Visão geral
-- Perfil financeiro
-- Cadastro de ativos
-- Carteira de investimentos
-- Métricas da carteira
-- Simulador de juros compostos
-- Recomendações automáticas
-- Chatbot de suporte (futuro)
+- Frontend: HTML, CSS e JavaScript puro.
+- Backend: Node.js e Express.
+- Persistencia: arquivo JSON local em `backend/data/portfolio.json`.
+- IA: API da OpenAI para o chatbot de suporte.
+- Testes unitarios: Jest.
+- BDD: Cucumber.js com Gherkin em portugues.
 
 ## Como rodar
+
+Instale as dependencias e inicie o backend:
 
 ```bash
 cd backend
@@ -141,84 +44,254 @@ npm install
 npm start
 ```
 
-Depois acesse `http://localhost:3000` no navegador.
+Depois acesse:
 
-## Fluxo de persistência de ativos
+```text
+http://localhost:3000
+```
 
-- Ao abrir o frontend: busca `GET /api/portfolio/assets` e popula a carteira.
-- Ao adicionar ativo: envia `POST /api/portfolio/assets` e salva no `portfolio.json`.
-- Ao remover ativo: envia `DELETE /api/portfolio/assets/:id` e remove do `portfolio.json`.
-- Após cada operação: carteira, métricas, gráficos e recomendações são recalculados.
+## Configuracao da API OpenAI
 
-## Testes automatizados
+O chatbot usa a chave da OpenAI pelo backend, para evitar expor a chave no JavaScript do navegador.
 
-Os testes automatizados do backend usam Jest e validam regras de negócio do sistema, sem foco em layout ou interface visual.
+Crie o arquivo `backend/.env`:
 
-Cobertura principal desta suíte:
+```env
+OPENAI_API_KEY=sua_chave_aqui
+OPENAI_MODEL=gpt-4o-mini
+```
 
-- perfil do investidor;
-- métricas da carteira;
-- score da carteira;
-- simulador de juros compostos;
-- recomendações automáticas.
+Depois de criar ou alterar o `.env`, reinicie o servidor com `npm start`.
 
-Como rodar:
+Observacoes:
+
+- `backend/.env` nao deve ser commitado.
+- O arquivo `.env.example` nao e usado nesta versao; crie o `.env` manualmente com as variaveis acima.
+- Se a chave nao estiver configurada, a rota do chatbot retorna uma mensagem orientando a configurar `OPENAI_API_KEY`.
+
+## Backend
+
+Rotas principais:
+
+- `GET /health`
+- `GET /api/portfolio/assets`
+- `POST /api/assets`
+- `POST /api/portfolio/assets`
+- `PUT /api/portfolio/assets/:id`
+- `DELETE /api/portfolio/assets/:id`
+- `DELETE /api/portfolio/assets`
+- `POST /api/profile-analysis`
+- `POST /api/portfolio-metrics`
+- `POST /api/recommendations`
+- `POST /api/compound-interest`
+- `POST /api/chatbot`
+
+Servicos principais:
+
+- `backend/src/services/profileService.js`
+- `backend/src/services/portfolioService.js`
+- `backend/src/services/portfolioStorageService.js`
+- `backend/src/services/recommendationService.js`
+- `backend/src/services/simulationService.js`
+- `backend/src/services/chatbotService.js`
+- `backend/src/config/env.js`
+
+## Frontend
+
+A aplicacao e uma pagina unica com as seguintes secoes:
+
+- Overview
+- Perfil financeiro
+- Cadastro de ativos
+- Carteira de investimentos
+- Metricas da carteira
+- Graficos
+- Simulador
+- Recomendacoes automaticas
+- Suporte com chatbot de IA
+
+O chat de suporte possui:
+
+- historico curto de conversa enviado ao backend;
+- contexto do perfil, metricas e ativos cadastrados;
+- avatar visual para usuario e bot;
+- indicador de digitacao do usuario;
+- indicador animado enquanto o bot aguarda resposta da API.
+
+## Fluxo de persistencia
+
+- Ao abrir o frontend, a aplicacao busca `GET /api/portfolio/assets`.
+- Ao cadastrar ativo, envia `POST /api/portfolio/assets`.
+- Ao editar ativo, envia `PUT /api/portfolio/assets/:id`.
+- Ao remover ativo, envia `DELETE /api/portfolio/assets/:id`.
+- Apos cada alteracao, carteira, metricas, graficos e recomendacoes sao recalculados.
+
+## Testes com Jest
+
+Os testes unitarios validam as regras de negocio dos servicos do backend.
+
+Comando:
 
 ```bash
 cd backend
 npm test
 ```
 
-Resultado validado na Sprint 2:
+Resultado validado:
 
-- 4 suítes de testes executadas.
-- 23 testes automatizados aprovados.
-- Testes unitários cobrindo perfil do investidor, carteira, score, recomendações e simulação de juros compostos.
+- 4 suites aprovadas.
+- 23 testes aprovados.
+- 0 snapshots.
 
-Relatório de testes unitários:
+Suites cobertas:
 
-- Arquivo gerado pelo terminal: `backend/relatorio_ultra_completo.txt`
-- Relatório HTML de cobertura: `backend/coverage/lcov-report/index.html`
-- Cobertura geral registrada: 83,41% de statements, 64,16% de branches, 100% de funções e 89,82% de linhas.
-- Suítes aprovadas no relatório: `profileService`, `portfolioService`, `simulationService` e `recommendationService`.
+- `profileService.test.js`: analise de perfil financeiro e comportamental.
+- `portfolioService.test.js`: metricas, concentracao, diversificacao, risco e score.
+- `simulationService.test.js`: juros compostos, meta financeira e entradas invalidas.
+- `recommendationService.test.js`: recomendacoes por perfil, risco, liquidez e diversificacao.
 
-## Controle de versão e padrão de commits
+Comando com cobertura:
 
-O grupo utiliza Git e GitHub para controle de versão, com commits descritivos, branches por tipo de alteração e pull requests para integração das mudanças.
+```bash
+cd backend
+npm run test:coverage
+```
 
-Branches utilizadas no projeto:
+Cobertura registrada no relatorio:
 
-- `feat/dashboard-visual-update`
-- `fix/ajustes-cadastro-ativos`
-- `test/testes-automatizados`
-- `docs/workflow-config`
-- `chore/placeholders-simulador`
-- `doc-atualiza-readme-sprints`
-- `doc-relatorio-testes-unitarios`
+- Statements: 83,41%.
+- Branches: 64,16%.
+- Functions: 100%.
+- Lines: 89,82%.
 
-Branch atual de documentação:
+Evidencias:
 
-- `doc-relatorio-testes-unitarios`: atualização do README com o relatório de testes unitários, cobertura Jest e registro dos arquivos gerados. Esta branch deve ser enviada para o GitHub e integrada à `main` por meio de pull request, após revisão e merge por outro integrante.
+- `backend/relatorio_ultra_completo.txt`
+- `backend/coverage/lcov-report/index.html`
 
-O grupo adotou Conventional Commits:
+## Testes BDD
 
-- `docs`: documentação
-- `feat`: nova funcionalidade
-- `fix`: correções
-- `chore`: organização/configuração
-- `test`: testes
+O projeto inclui BDD com Cucumber.js para documentar e validar o comportamento esperado do usuario em Gherkin.
 
-Exemplos no histórico:
+User Story:
 
-- `feat: implementa funcionalidades principais da sprint`
+```text
+Como investidor iniciante
+Quero preencher meu perfil, registrar ativos, avaliar minha carteira, receber recomendacoes e simular uma meta
+Para tomar decisoes financeiras com base em dados do meu proprio planejamento
+```
+
+Arquivos:
+
+- `backend/features/jornada_usuario_fmpinvest.feature`
+- `backend/features/step_definitions/jornada_usuario_fmpinvest.steps.js`
+- `backend/RELATORIO_BDD.md`
+
+Comando:
+
+```bash
+cd backend
+npm run test:bdd
+```
+
+Resultado validado:
+
+- 9 cenarios aprovados.
+- 56 steps aprovados.
+
+Cenarios cobertos:
+
+- Jornada principal com preenchimento de perfil e diagnostico financeiro.
+- Carteira diversificada com metricas completas.
+- Recomendacoes automaticas e simulacao de meta.
+- Fluxo completo sem erros usando perfil, persistencia de carteira, edicao, remocao, metricas, graficos, recomendacoes, simulador e chatbot.
+- Erro ao analisar perfil sem nome.
+- Erro ao analisar perfil com aporte negativo.
+- Carteira conservadora concentrada em cripto.
+- Carteira com baixa liquidez e reserva insuficiente.
+- Erro ao simular meta com periodo invalido.
+
+## Relacao entre Jest e BDD
+
+Jest valida a regra tecnica em nivel de servico. Cucumber/BDD valida o comportamento esperado pelo usuario em linguagem natural.
+
+Na pratica:
+
+- Jest reduz risco de erro nas funcoes centrais do backend.
+- BDD documenta criterios de aceite e executa a jornada real do investidor, incluindo um caminho feliz completo sem erros.
+- Os dois tipos de teste se complementam e servem como evidencia tecnica do projeto.
+
+## Sprint 1 - Pre-projeto
+
+A Sprint 1 definiu problema, solucao proposta, publico-alvo, tecnologias previstas, riscos iniciais e escopo planejado.
+
+Problema:
+
+Investidores iniciantes nao possuem controle estruturado da propria carteira e nao conseguem avaliar metricas como risco, diversificacao e qualidade dos investimentos, resultando em decisoes financeiras pouco embasadas.
+
+Solucao proposta:
+
+Desenvolver uma plataforma web de controle de investimentos para registrar renda, aportes mensais e ativos, calcular metricas da carteira, gerar recomendacoes e oferecer suporte por chatbot integrado.
+
+## Sprint 2 - Evolucao
+
+Na Sprint 2, o projeto evoluiu para um fluxo principal funcional com backend, frontend, persistencia local, testes automatizados e controle de versao.
+
+Entregas implementadas:
+
+- Fluxo principal da aplicacao funcionando.
+- Analise de perfil do investidor.
+- Cadastro, listagem, edicao e remocao de ativos.
+- Persistencia em arquivo JSON local.
+- Metricas e score da carteira.
+- Recomendacoes automaticas.
+- Simulador de juros compostos.
+- Interface web integrada ao backend.
+- Testes unitarios iniciais com Jest para as regras principais.
+- Placeholder visual do chatbot de suporte, ainda sem integracao real.
+
+## Sprint 3 - Evolucao atual
+
+Na Sprint 3, o projeto incorporou a integracao real do chatbot, ampliou a documentacao executavel com BDD, refinou o cadastro de ativos e atualizou as evidencias de teste.
+
+Entregas implementadas:
+
+- Chatbot de suporte integrado a API da OpenAI pelo backend.
+- Configuracao da chave por `backend/.env`, sem expor segredo no frontend.
+- Rota `POST /api/chatbot` e servico `chatbotService.js`.
+- Interface do chat com avatares para usuario e bot.
+- Indicador de digitacao do usuario sem piscar durante a entrada de texto.
+- Animacao de digitacao do assistente enquanto aguarda resposta da API.
+- Ajustes no cadastro de cripto para aceitar valores em formato brasileiro.
+- BDD com Cucumber.js cobrindo jornada completa do usuario.
+- Cenario BDD de caminho feliz completo com perfil, persistencia, edicao, remocao, metricas, graficos, recomendacoes, simulador e chatbot.
+- Atualizacao dos relatorios `RELATORIO_BDD.md`, `relatorio_ultra_completo.txt` e `relatorio_funcionalidades_completo.txt`.
+- README atualizado com rotas, configuracao da API, testes e limitacoes atuais.
+
+## Controle de versao
+
+O grupo utiliza Git e GitHub com commits descritivos e organizacao por branches.
+
+Padrao adotado:
+
+- `feat`: nova funcionalidade.
+- `fix`: correcao.
+- `test`: testes.
+- `docs`: documentacao.
+- `chore`: configuracao ou organizacao.
+
+Exemplos:
+
+- `feat: implementa chatbot com api da openai`
 - `test: adiciona testes automatizados`
-- `fix: corrige cadastro de ativos e selects`
-- `chore: adiciona placeholders no simulador`
-- `docs: adiciona workflow e padrão de commits no README`
+- `test: adiciona bdd da jornada do usuario`
+- `docs: atualiza readme com testes e chatbot`
+- `fix: corrige cadastro de ativos`
 
-## Limitações atuais
+## Limitacoes atuais
 
-- Persistência baseada em arquivo JSON local (sem banco de dados).
-- Sem autenticação e sem separação por usuário.
-- Escritas concorrentes em alta escala não são foco desta versão.
-- Chatbot ainda sem integração real.
+- Persistencia baseada em arquivo JSON local, sem banco de dados.
+- Sem autenticacao e sem separacao por usuario.
+- Escritas concorrentes em alta escala nao sao foco desta versao.
+- O chatbot depende de chave valida da OpenAI e conexao com a internet.
+- A IA e usada apenas como suporte educacional, sem substituir consultoria financeira profissional.

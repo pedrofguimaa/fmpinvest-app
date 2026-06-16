@@ -310,10 +310,23 @@
         </section>
 
         <section class="dashboard-panel" data-panel="suporte">
-          <section class="card">
-            <h2>Chatbot de Suporte</h2>
-            <p>Integracao futura. Nesta sprint, a funcionalidade esta apenas como placeholder visual.</p>
-            <div class="chatbot-placeholder"><input type="text" disabled placeholder="Digite sua pergunta (em breve)" /><button disabled>Enviar</button></div>
+          <section class="card chatbot-card">
+            <div class="panel-heading">
+              <div>
+                <span class="section-kicker">Assistente IA</span>
+                <h2>Chatbot de Suporte</h2>
+                <p>Tire duvidas sobre perfil, carteira, risco, diversificacao e simulacoes.</p>
+              </div>
+            </div>
+            <div id="chatbotMessages" class="chatbot-messages" aria-live="polite"></div>
+            <form id="chatbotForm" class="chatbot-form">
+              <label class="chatbot-input-label">
+                <span>Pergunta</span>
+                <input id="chatbotInput" type="text" autocomplete="off" placeholder="Digite sua pergunta" required />
+              </label>
+              <button id="chatbotSubmit" type="submit">Enviar</button>
+            </form>
+            <p id="chatbotStatus" class="result"></p>
           </section>
         </section>
       </section>
