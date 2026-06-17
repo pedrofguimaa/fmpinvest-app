@@ -1,4 +1,4 @@
-﻿function calculatePortfolioScore(assets = [], assetTypes = []) {
+function calculatePortfolioScore(assets = [], assetTypes = []) {
   if (!Array.isArray(assets)) {
     throw new Error('A lista de ativos deve ser um array.');
   }
@@ -43,7 +43,7 @@
       maxConcentrationPercent: Number(maxConcentrationPercent.toFixed(2)),
       typesCount: uniqueTypes.size,
     },
-    message: 'Score calculado com base em diversificacao, concentracao e tipos de investimento.',
+    message: 'Score calculado com base em diversificação, concentração e tipos de investimento.',
   };
 }
 

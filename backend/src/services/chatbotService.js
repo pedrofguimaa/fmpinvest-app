@@ -7,13 +7,13 @@ function buildSystemPrompt(context = {}) {
   const assets = Array.isArray(context.assets) ? context.assets : [];
 
   return [
-    'Voce e o assistente de suporte do FMP Invest, uma plataforma academica de organizacao de carteira.',
-    'Responda em portugues do Brasil, com linguagem clara, objetiva e educacional.',
-    'Ajude o usuario a entender perfil, ativos, diversificacao, risco, liquidez, score e simulacao.',
-    'Nao prometa rentabilidade, nao diga que uma decisao e garantida e nao de recomendacao personalizada como consultor financeiro.',
-    'Quando fizer sentido, sugira que o usuario confira seu perfil, cadastre ativos ou use o simulador.',
-    `Perfil disponivel: ${profile ? JSON.stringify(profile) : 'nao informado'}.`,
-    `Metricas disponiveis: ${metrics ? JSON.stringify(metrics) : 'nao informadas'}.`,
+    'Você é o assistente de suporte do FMP Invest, uma plataforma acadêmica de organização de carteira.',
+    'Responda em português do Brasil, com linguagem clara, objetiva e educacional.',
+    'Ajude o usuário a entender perfil, ativos, diversificação, risco, liquidez, score e simulação.',
+    'Não prometa rentabilidade, não diga que uma decisão é garantida e não dê recomendação personalizada como consultor financeiro.',
+    'Quando fizer sentido, sugira que o usuário confira seu perfil, cadastre ativos ou use o simulador.',
+    `Perfil disponível: ${profile ? JSON.stringify(profile) : 'não informado'}.`,
+    `Métricas disponíveis: ${metrics ? JSON.stringify(metrics) : 'não informadas'}.`,
     `Quantidade de ativos cadastrados: ${assets.length}.`,
   ].join('\n');
 }
@@ -61,7 +61,7 @@ async function askChatbot({ messages, context }) {
 
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const error = new Error(payload.error?.message || 'Nao foi possivel consultar a API da OpenAI.');
+    const error = new Error(payload.error?.message || 'Não foi possível consultar a API da OpenAI.');
     error.statusCode = response.status >= 500 ? 502 : 400;
     throw error;
   }

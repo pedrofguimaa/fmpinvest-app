@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const { analyzeProfile, isValidNonNegativeNumber } = require('../services/profileService');
 const { calculatePortfolioMetrics } = require('../services/portfolioService');
 const { generateRecommendations } = require('../services/recommendationService');
@@ -43,11 +43,11 @@ router.post('/api/assets', (req, res, next) => {
   try {
     const asset = req.body || {};
 
-    if (!String(asset.name || '').trim()) throw new Error('Nome do ativo e obrigatorio.');
-    if (!String(asset.type || '').trim()) throw new Error('Tipo do ativo e obrigatorio.');
-    if (!String(asset.risk || '').trim()) throw new Error('Nivel de risco e obrigatorio.');
-    if (!String(asset.liquidity || '').trim()) throw new Error('Liquidez e obrigatoria.');
-    if (!String(asset.objective || '').trim()) throw new Error('Objetivo do ativo e obrigatorio.');
+    if (!String(asset.name || '').trim()) throw new Error('Nome do ativo é obrigatório.');
+    if (!String(asset.type || '').trim()) throw new Error('Tipo do ativo é obrigatório.');
+    if (!String(asset.risk || '').trim()) throw new Error('Nível de risco é obrigatório.');
+    if (!String(asset.liquidity || '').trim()) throw new Error('Liquidez é obrigatória.');
+    if (!String(asset.objective || '').trim()) throw new Error('Objetivo do ativo é obrigatório.');
 
     const value = Number(asset.value);
     if (!isValidNonNegativeNumber(value) || value <= 0) throw new Error('Valor investido deve ser maior que zero.');
@@ -57,8 +57,8 @@ router.post('/api/assets', (req, res, next) => {
         ? null
         : Number(asset.expectedAnnualReturn);
 
-    if (expectedAnnualReturn !== null && (!isValidNonNegativeNumber(expectedAnnualReturn))) {
-      throw new Error('Rentabilidade esperada anual nao pode ser negativa.');
+    if (expectedAnnualReturn !== null && !isValidNonNegativeNumber(expectedAnnualReturn)) {
+      throw new Error('Rentabilidade esperada anual não pode ser negativa.');
     }
 
     res.json({

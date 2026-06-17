@@ -1,11 +1,11 @@
-﻿function isValidNonNegativeNumber(value) {
+function isValidNonNegativeNumber(value) {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0;
 }
 
 function simulateCompoundInterest({ initialAmount, recurringContribution, monthlyRatePercent, months, targetAmount }) {
   const values = [initialAmount, recurringContribution, monthlyRatePercent, targetAmount];
   if (!values.every(isValidNonNegativeNumber)) {
-    throw new Error('Valores da simulacao devem ser numeros nao negativos.');
+    throw new Error('Valores da simulação devem ser números não negativos.');
   }
 
   if (!Number.isInteger(months) || months <= 0) {

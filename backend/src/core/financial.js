@@ -1,10 +1,10 @@
-﻿function validateNonNegativeNumber(value) {
+function validateNonNegativeNumber(value) {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0;
 }
 
 function calculateInvestmentRate(monthlyIncome, monthlyContribution) {
   if (!validateNonNegativeNumber(monthlyIncome) || !validateNonNegativeNumber(monthlyContribution)) {
-    throw new Error('Renda mensal e aporte mensal devem ser numeros validos e nao negativos.');
+    throw new Error('Renda mensal e aporte mensal devem ser números válidos e não negativos.');
   }
 
   if (monthlyIncome === 0) {
@@ -19,7 +19,7 @@ function calculateCompoundInterest(initialAmount, monthlyRatePercent, months, re
 
   const validInputs = [initialAmount, monthlyRatePercent, months, recurringContribution].every(validateNonNegativeNumber);
   if (!validInputs) {
-    throw new Error('Todos os valores devem ser numeros validos e nao negativos.');
+    throw new Error('Todos os valores devem ser números válidos e não negativos.');
   }
 
   const growthFactor = Math.pow(1 + monthlyRate, months);

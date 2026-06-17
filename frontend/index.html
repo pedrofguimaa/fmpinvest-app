@@ -25,18 +25,18 @@
 
         <label class="dashboard-search">
           <span>Buscar</span>
-          <input type="search" placeholder="Carteira, metricas..." />
+          <input type="search" placeholder="Carteira, métricas..." />
         </label>
 
-        <nav class="dashboard-nav" aria-label="Navegacao do dashboard">
+        <nav class="dashboard-nav" aria-label="Navegação do dashboard">
           <button type="button" class="tab-button active" data-tab="overview">Overview</button>
           <button type="button" class="tab-button" data-tab="perfil">Perfil</button>
           <button type="button" class="tab-button" data-tab="ativos">Cadastro</button>
           <button type="button" class="tab-button" data-tab="carteira">Carteira</button>
-          <button type="button" class="tab-button" data-tab="metricas">Metricas</button>
-          <button type="button" class="tab-button" data-tab="graficos">Graficos</button>
+          <button type="button" class="tab-button" data-tab="metricas">Métricas</button>
+          <button type="button" class="tab-button" data-tab="graficos">Gráficos</button>
           <button type="button" class="tab-button" data-tab="simulador">Simulador</button>
-          <button type="button" class="tab-button" data-tab="recomendacoes">Recomendacoes</button>
+          <button type="button" class="tab-button" data-tab="recomendacoes">Recomendações</button>
           <button type="button" class="tab-button" data-tab="suporte">Suporte</button>
         </nav>
 
@@ -61,7 +61,7 @@
             <div>
               <span class="section-kicker">Portfolio command center</span>
               <h2>Overview da carteira</h2>
-              <p>Acompanhe alocacao, risco, score e proximas acoes em uma unica tela.</p>
+              <p>Acompanhe alocação, risco, score e próximas ações em uma única tela.</p>
             </div>
             <button type="button" class="primary-action" id="goToAssetRegister">Cadastrar ativo</button>
           </div>
@@ -70,17 +70,17 @@
             <article class="kpi-card">
               <span>Perfil atual</span>
               <strong id="overviewProfileName">-</strong>
-              <small id="overviewProfileScore">Questionario concluido</small>
+              <small id="overviewProfileScore">Questionário concluído</small>
             </article>
             <article class="kpi-card">
               <span>Total investido</span>
               <strong id="overviewTotalInvested">R$ 0,00</strong>
-              <small>Somatorio da carteira</small>
+              <small>Somatório da carteira</small>
             </article>
             <article class="kpi-card">
               <span>Ativos cadastrados</span>
               <strong id="overviewAssetsCount">0</strong>
-              <small>Diversificacao em andamento</small>
+              <small>Diversificação em andamento</small>
             </article>
             <article class="kpi-card">
               <span>Score da carteira</span>
@@ -93,25 +93,25 @@
             <section class="card chart-focus">
               <div class="panel-heading">
                 <div>
-                  <span class="section-kicker">Diversificacao</span>
-                  <h2>Alocacao da carteira</h2>
+                  <span class="section-kicker">Diversificação</span>
+                  <h2>Alocação da carteira</h2>
                 </div>
                 <button type="button" class="ghost-action" data-jump-tab="graficos">Ver detalhes</button>
               </div>
               <div id="overviewMiniCharts" class="charts-grid">
                 <div class="chart-card">
-                  <h3>Alocacao por categoria</h3>
-                  <p class="chart-subtitle">Distribuicao do valor investido entre as classes.</p>
+                  <h3>Alocação por categoria</h3>
+                  <p class="chart-subtitle">Distribuição do valor investido entre as classes.</p>
                   <canvas id="chartCategorias"></canvas>
                 </div>
                 <div class="chart-card">
-                  <h3>Renda fixa x renda variavel</h3>
-                  <p class="chart-subtitle">Comparacao defensiva e oscilante.</p>
+                  <h3>Renda fixa x renda variável</h3>
+                  <p class="chart-subtitle">Comparação defensiva e oscilante.</p>
                   <canvas id="chartRendaFixaVariavel"></canvas>
                 </div>
                 <div class="chart-card chart-score-card">
                   <h3>Score da carteira</h3>
-                  <p class="chart-subtitle">Qualidade estrutural com base em diversificacao, risco e concentracao.</p>
+                  <p class="chart-subtitle">Qualidade estrutural com base em diversificação, risco e concentração.</p>
                   <canvas id="chartScoreCarteira"></canvas>
                 </div>
               </div>
@@ -119,15 +119,15 @@
                 <div class="overview-contribution-header">
                   <div>
                     <span class="section-kicker">Aportes</span>
-                    <h3>Total aportado no periodo</h3>
+                    <h3>Total aportado no período</h3>
                   </div>
                   <div class="contribution-controls">
-                    <select id="contributionGranularity" aria-label="Visualizacao do grafico">
+                    <select id="contributionGranularity" aria-label="Visualização do gráfico">
                       <option value="weekly">Semanal</option>
                       <option value="monthly" selected>Mensal</option>
                       <option value="yearly">Anual</option>
                     </select>
-                    <label>Inicio<input id="contributionStartDate" type="date" /></label>
+                    <label>Início<input id="contributionStartDate" type="date" /></label>
                     <label>Fim<input id="contributionEndDate" type="date" /></label>
                   </div>
                 </div>
@@ -137,19 +137,19 @@
 
             <aside class="right-rail">
               <section class="rail-card">
-                <h2>Plano de acao</h2>
+                <h2>Plano de ação</h2>
                 <div id="overviewActionList" class="action-list"></div>
               </section>
               <section class="rail-card activity-card">
                 <h2>Resumo operacional</h2>
                 <ul>
                   <li>Perfil financeiro sincronizado.</li>
-                  <li>Graficos atualizam com novos ativos.</li>
-                  <li>Recomendacoes recalculadas automaticamente.</li>
+                  <li>Gráficos atualizam com novos ativos.</li>
+                  <li>Recomendações recalculadas automaticamente.</li>
                 </ul>
               </section>
               <section class="rail-card premium-card">
-                <span>Proximo passo</span>
+                <span>Próximo passo</span>
                 <strong>Simular</strong>
                 <p>Projete objetivos, aportes e prazos com juros compostos.</p>
                 <button type="button" class="dark-action" data-jump-tab="simulador">Abrir simulador</button>
@@ -163,7 +163,7 @@
             <div class="panel-heading">
               <div>
                 <span class="section-kicker">Suitability</span>
-                <h2>Perfil Financeiro do Usuario</h2>
+                <h2>Perfil Financeiro do Usuário</h2>
               </div>
               <button type="button" class="ghost-action" id="btnEditarPerfil">Editar perfil</button>
             </div>
@@ -177,30 +177,30 @@
               <div>
                 <span class="section-kicker">Asset intake</span>
                 <h2>Cadastro de Ativos</h2>
-                <p>Adicione investimentos para calcular diversificacao, risco, concentracao e score.</p>
+                <p>Adicione investimentos para calcular diversificação, risco, concentração e score.</p>
               </div>
             </div>
             <form id="assetForm" class="form-grid form-4col">
-              <label class="asset-category-selector">Qual tipo de investimento voce quer cadastrar?
+              <label class="asset-category-selector">Qual tipo de investimento você quer cadastrar?
                 <select id="assetCategory" required>
                   <option value="">Selecione</option>
-                  <option value="acoes">Acoes</option>
+                  <option value="acoes">Ações</option>
                   <option value="renda fixa">Renda Fixa</option>
                   <option value="cripto">Cripto</option>
-                  <option value="fundos imobiliarios">Fundos Imobiliarios</option>
+                  <option value="fundos imobiliarios">Fundos Imobiliários</option>
                 </select>
               </label>
               <div class="asset-type-grid" aria-label="Tipos de investimento">
-                <button type="button" class="asset-type-card" data-asset-category="acoes"><span>Acoes</span><strong>Empresas listadas</strong></button>
-                <button type="button" class="asset-type-card" data-asset-category="renda fixa"><span>Renda Fixa</span><strong>Seguranca e previsibilidade</strong></button>
+                <button type="button" class="asset-type-card" data-asset-category="acoes"><span>Ações</span><strong>Empresas listadas</strong></button>
+                <button type="button" class="asset-type-card" data-asset-category="renda fixa"><span>Renda Fixa</span><strong>Segurança e previsibilidade</strong></button>
                 <button type="button" class="asset-type-card" data-asset-category="cripto"><span>Cripto</span><strong>Alta volatilidade</strong></button>
-                <button type="button" class="asset-type-card" data-asset-category="fundos imobiliarios"><span>FIIs</span><strong>Renda imobiliaria</strong></button>
+                <button type="button" class="asset-type-card" data-asset-category="fundos imobiliarios"><span>FIIs</span><strong>Renda imobiliária</strong></button>
               </div>
               <div id="assetCategoryDescription" class="asset-category-description"></div>
               <div id="assetDynamicFields" class="dynamic-fields asset-category-card"></div>
               <div class="asset-form-actions">
                 <button type="submit" class="asset-submit-btn">Adicionar ativo</button>
-                <button type="button" id="assetCancelEditBtn" class="asset-cancel-edit-btn dashboard-hidden">Cancelar edicao</button>
+                <button type="button" id="assetCancelEditBtn" class="asset-cancel-edit-btn dashboard-hidden">Cancelar edição</button>
               </div>
             </form>
             <p id="assetMessage" class="result"></p>
@@ -213,13 +213,13 @@
               <div>
                 <span class="section-kicker">Portfolio</span>
                 <h2>Carteira de Investimentos</h2>
-                <p>Visualizacao executiva dos ativos cadastrados, riscos e detalhes principais.</p>
+                <p>Visualização executiva dos ativos cadastrados, riscos e detalhes principais.</p>
               </div>
             </div>
             <div id="portfolioCards" class="portfolio-card-grid"></div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>Categoria</th><th>Nome</th><th>Valor investido</th><th>Perfil do ativo</th><th>Risco</th><th>Detalhes</th><th>Acoes</th></tr></thead>
+                <thead><tr><th>Categoria</th><th>Nome</th><th>Valor investido</th><th>Perfil do ativo</th><th>Risco</th><th>Detalhes</th><th>Ações</th></tr></thead>
                 <tbody id="portfolioTableBody"></tbody>
               </table>
             </div>
@@ -228,7 +228,7 @@
 
         <section class="dashboard-panel" data-panel="metricas">
           <section class="card">
-            <h2>Metricas da Carteira</h2>
+            <h2>Métricas da Carteira</h2>
             <div id="metricsGrid" class="metrics-grid"></div>
           </section>
         </section>
@@ -237,34 +237,34 @@
           <section class="card">
             <div class="panel-heading charts-panel-heading">
               <div>
-                <span class="section-kicker">Analise visual</span>
-                <h2>Visualizacao da Carteira</h2>
-                <p>Compare a concentracao por ativo em barras ou pizza.</p>
+                <span class="section-kicker">Análise visual</span>
+                <h2>Visualização da Carteira</h2>
+                <p>Compare a concentração por ativo em barras ou pizza.</p>
               </div>
-              <div class="chart-view-toggle" aria-label="Tipo de grafico">
+              <div class="chart-view-toggle" aria-label="Tipo de gráfico">
                 <button type="button" class="chart-view-btn active" data-chart-view="bar">Barras</button>
                 <button type="button" class="chart-view-btn" data-chart-view="pie">Pizza</button>
               </div>
             </div>
             <div id="chartsGrid" class="charts-grid">
               <div class="chart-card">
-                <h3>Alocacao por categoria</h3>
+                <h3>Alocação por categoria</h3>
                 <p class="chart-subtitle">Peso financeiro das classes dentro da carteira.</p>
                 <canvas id="chartCategoriasDetalhe"></canvas>
               </div>
               <div class="chart-card">
                 <h3>Risco por valor</h3>
-                <p class="chart-subtitle">Quanto do patrimonio esta em cada faixa de risco.</p>
+                <p class="chart-subtitle">Quanto do patrimônio está em cada faixa de risco.</p>
                 <canvas id="chartRiscoCarteira"></canvas>
               </div>
               <div class="chart-card chart-card-wide">
-                <h3>Concentracao por ativo</h3>
+                <h3>Concentração por ativo</h3>
                 <p class="chart-subtitle">Percentual que cada ativo representa no total da carteira.</p>
                 <canvas id="chartConcentracao"></canvas>
               </div>
               <div class="chart-card">
-                <h3>Liquidez diaria</h3>
-                <p class="chart-subtitle">Parcela com resgate ou negociacao diaria.</p>
+                <h3>Liquidez diária</h3>
+                <p class="chart-subtitle">Parcela com resgate ou negociação diária.</p>
                 <canvas id="chartLiquidezCarteira"></canvas>
               </div>
               <div class="chart-card">
@@ -282,14 +282,14 @@
               <div class="simulator-copy">
                 <span class="section-kicker">Planejamento</span>
                 <h2>Simulador de Juros Compostos</h2>
-                <p>Projete metas, aportes e prazo com uma leitura clara do caminho ate o objetivo.</p>
+                <p>Projete metas, aportes e prazo com uma leitura clara do caminho até o objetivo.</p>
                 <div class="simulator-highlight">
-                  <span>Metodo</span>
+                  <span>Método</span>
                   <strong>Capital + aportes + juros</strong>
                 </div>
               </div>
               <form id="simulationForm" class="simulator-form">
-                <label>Objetivo da simulacao<input placeholder="Ex: Aposentadoria" id="simulationGoal" type="text" required /></label>
+                <label>Objetivo da simulação<input placeholder="Ex: Aposentadoria" id="simulationGoal" type="text" required /></label>
                 <label>Valor desejado no futuro (R$)<input placeholder="Ex: 10000" id="targetAmount" type="number" min="0" step="0.01" required /></label>
                 <label>Valor inicial (R$)<input placeholder="Ex: 1000" id="initialAmount" type="number" min="0" step="0.01" required /></label>
                 <label>Aporte mensal (R$)<input placeholder="Ex: 350" id="recurringContribution" type="number" min="0" step="0.01" required /></label>
@@ -298,13 +298,13 @@
                 <button type="submit">Simular objetivo</button>
               </form>
             </div>
-            <div id="simulationResult" class="simulation-result-empty">Preencha os campos para visualizar a projecao.</div>
+            <div id="simulationResult" class="simulation-result-empty">Preencha os campos para visualizar a projeção.</div>
           </section>
         </section>
 
         <section class="dashboard-panel" data-panel="recomendacoes">
           <section class="card">
-            <h2>Recomendacoes Automaticas</h2>
+            <h2>Recomendações Automáticas</h2>
             <div id="recommendationsList" class="recommendations-grid"></div>
           </section>
         </section>
@@ -315,7 +315,7 @@
               <div>
                 <span class="section-kicker">Assistente IA</span>
                 <h2>Chatbot de Suporte</h2>
-                <p>Tire duvidas sobre perfil, carteira, risco, diversificacao e simulacoes.</p>
+                <p>Tire dúvidas sobre perfil, carteira, risco, diversificação e simulações.</p>
               </div>
             </div>
             <div id="chatbotMessages" class="chatbot-messages" aria-live="polite"></div>

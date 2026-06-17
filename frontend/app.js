@@ -50,20 +50,20 @@ let openCustomSelect = null;
 const perguntasPerfil = [
   {
     id: 'userName',
-    pergunta: 'Qual e o seu nome?',
+    pergunta: 'Qual é o seu nome?',
     tipo: 'text',
     placeholder: 'Digite seu nome',
   },
   {
     id: 'age',
-    pergunta: 'Qual e a sua idade?',
+    pergunta: 'Qual é a sua idade?',
     tipo: 'number',
     min: 1,
     placeholder: 'Ex: 32',
   },
   {
     id: 'monthlyIncome',
-    pergunta: 'Qual e a sua renda mensal?',
+    pergunta: 'Qual é a sua renda mensal?',
     tipo: 'number',
     min: 0,
     step: '0.01',
@@ -71,7 +71,7 @@ const perguntasPerfil = [
   },
   {
     id: 'monthlyExpense',
-    pergunta: 'Qual e o seu gasto mensal medio?',
+    pergunta: 'Qual é o seu gasto mensal médio?',
     tipo: 'number',
     min: 0,
     step: '0.01',
@@ -79,7 +79,7 @@ const perguntasPerfil = [
   },
   {
     id: 'monthlyContribution',
-    pergunta: 'Quanto voce pretende investir por mes?',
+    pergunta: 'Quanto você pretende investir por mês?',
     tipo: 'number',
     min: 0,
     step: '0.01',
@@ -87,7 +87,7 @@ const perguntasPerfil = [
   },
   {
     id: 'emergencyReserveAmount',
-    pergunta: 'Quanto voce possui de reserva de emergencia?',
+    pergunta: 'Quanto você possui de reserva de emergência?',
     tipo: 'number',
     min: 0,
     step: '0.01',
@@ -95,40 +95,40 @@ const perguntasPerfil = [
   },
   {
     id: 'mainGoal',
-    pergunta: 'Qual e o seu objetivo financeiro principal?',
+    pergunta: 'Qual é o seu objetivo financeiro principal?',
     tipo: 'text',
-    placeholder: 'Ex: aposentadoria, imovel, reserva',
+    placeholder: 'Ex: aposentadoria, imóvel, reserva',
   },
   {
     id: 'goalMonths',
-    pergunta: 'Em quantos meses voce quer atingir esse objetivo?',
+    pergunta: 'Em quantos meses você quer atingir esse objetivo?',
     tipo: 'number',
     min: 1,
     placeholder: 'Ex: 60',
   },
   {
     id: 'knowledgeLevel',
-    pergunta: 'Qual e o seu nivel de conhecimento sobre investimentos?',
+    pergunta: 'Qual é o seu nível de conhecimento sobre investimentos?',
     opcoes: ['iniciante', 'intermediario', 'avancado'],
   },
   {
     id: 'riskTolerance',
-    pergunta: 'Qual e a sua tolerancia a risco?',
+    pergunta: 'Qual é a sua tolerância a risco?',
     opcoes: ['baixa', 'media', 'alta'],
   },
   {
     id: 'investmentHorizon',
-    pergunta: 'Qual e o seu horizonte de investimento?',
+    pergunta: 'Qual é o seu horizonte de investimento?',
     opcoes: ['curto prazo', 'medio prazo', 'longo prazo'],
   },
   {
     id: 'hasEmergencyReserve',
-    pergunta: 'Voce ja possui reserva de emergencia?',
+    pergunta: 'Você já possui reserva de emergência?',
     opcoes: ['sim', 'nao', 'parcialmente'],
   },
   {
     id: 'liquidityPreference',
-    pergunta: 'Qual e a sua preferencia de liquidez?',
+    pergunta: 'Qual é a sua preferência de liquidez?',
     opcoes: ['alta', 'media', 'baixa'],
   },
 ];
@@ -199,7 +199,22 @@ function obterValorCampoPerfil(pergunta, resposta) {
 }
 
 function formatarOpcaoPerfil(opcao) {
-  return String(opcao)
+  const rotulos = {
+    avancado: 'Avançado',
+    media: 'Média',
+    'medio prazo': 'Médio prazo',
+    nao: 'Não',
+    'nao se aplica': 'Não se aplica',
+    acao: 'Ação',
+    acoes: 'Ações',
+    diversificacao: 'Diversificação',
+    especulacao: 'Especulação',
+    'medio-alto risco': 'Médio-alto risco',
+  };
+  const valor = String(opcao || '');
+  if (rotulos[valor]) return rotulos[valor];
+
+  return valor
     .split(' ')
     .map((palavra) => palavra.charAt(0).toUpperCase() + palavra.slice(1))
     .join(' ');
@@ -277,14 +292,14 @@ async function requestApi(endpoint, options = {}) {
   const payload = isJson ? await response.json() : await response.text();
 
   if (!response.ok) {
-    if (isJson) throw new Error(payload.error || 'Erro na requisicao.');
+    if (isJson) throw new Error(payload.error || 'Erro na requisição.');
     if (response.status === 404) {
       throw new Error(`Erro 404 na rota ${endpoint}. Reinicie o backend atualizado na porta 3000.`);
     }
     throw new Error(`Erro ${response.status}: resposta inesperada do servidor.`);
   }
 
-  if (!isJson) throw new Error(`Resposta invalida da API (${response.status}).`);
+  if (!isJson) throw new Error(`Resposta inválida da API (${response.status}).`);
   const data = payload;
   return data;
 }
@@ -378,7 +393,7 @@ function removerIndicadorDigitacaoChatbot(role) {
 function atualizarDigitacaoUsuarioChatbot() {
   const input = document.getElementById('chatbotInput');
   if (input?.value.trim()) {
-    criarIndicadorDigitacaoChatbot('user', 'Voce esta digitando');
+    criarIndicadorDigitacaoChatbot('user', 'Você está digitando');
     return;
   }
   removerIndicadorDigitacaoChatbot('user');
@@ -389,7 +404,7 @@ function inicializarChatbot() {
   if (!messages || messages.dataset.initialized === 'true') return;
 
   messages.dataset.initialized = 'true';
-  adicionarMensagemChatbot('assistant', 'Ola! Posso ajudar com duvidas sobre sua carteira, perfil de investidor, metricas, score ou simulacoes.');
+  adicionarMensagemChatbot('assistant', 'Olá! Posso ajudar com dúvidas sobre sua carteira, perfil de investidor, métricas, score ou simulações.');
 }
 
 async function enviarMensagemChatbot(event) {
@@ -409,14 +424,14 @@ async function enviarMensagemChatbot(event) {
     submit.textContent = 'Enviando...';
   }
   if (status) setMessage(status, '');
-  criarIndicadorDigitacaoChatbot('assistant', 'Assistente esta digitando');
+  criarIndicadorDigitacaoChatbot('assistant', 'Assistente está digitando');
 
   try {
     const data = await postData('/api/chatbot', {
       messages: state.chatbotMessages,
       context: montarContextoChatbot(),
     });
-    const resposta = data.answer || 'Nao consegui gerar uma resposta agora.';
+    const resposta = data.answer || 'Não consegui gerar uma resposta agora.';
     state.chatbotMessages.push({ role: 'assistant', content: resposta });
     state.chatbotMessages = state.chatbotMessages.slice(-10);
     removerIndicadorDigitacaoChatbot('assistant');
@@ -437,7 +452,7 @@ async function enviarMensagemChatbot(event) {
 function renderizarPerfil() {
   const box = document.getElementById('profileResult');
   if (!state.perfilInvestidor) {
-    box.innerHTML = '<p>Responda o questionario para gerar sua analise inicial.</p>';
+    box.innerHTML = '<p>Responda o questionário para gerar sua análise inicial.</p>';
     return;
   }
 
@@ -445,20 +460,20 @@ function renderizarPerfil() {
 }
 
 function obterDescricaoPontuacaoPerfil(pontuacao) {
-  if (pontuacao <= 10) return 'Sua pontuacao indica preferencia por seguranca, previsibilidade e baixa volatilidade.';
-  if (pontuacao <= 20) return 'Sua pontuacao indica cautela com risco, com abertura limitada para oscilacoes.';
-  if (pontuacao <= 30) return 'Sua pontuacao indica equilibrio entre seguranca e busca por crescimento.';
-  if (pontuacao <= 40) return 'Sua pontuacao indica boa tolerancia a oscilacoes e aceitacao moderada de risco.';
-  return 'Sua pontuacao indica alta tolerancia a oscilacoes e maior aceitacao de risco.';
+  if (pontuacao <= 10) return 'Sua pontuação indica preferência por segurança, previsibilidade e baixa volatilidade.';
+  if (pontuacao <= 20) return 'Sua pontuação indica cautela com risco, com abertura limitada para oscilações.';
+  if (pontuacao <= 30) return 'Sua pontuação indica equilíbrio entre segurança e busca por crescimento.';
+  if (pontuacao <= 40) return 'Sua pontuação indica boa tolerância a oscilações e aceitação moderada de risco.';
+  return 'Sua pontuação indica alta tolerância a oscilações e maior aceitação de risco.';
 }
 
 function obterDescricaoPerfil(perfil) {
   const descricoes = {
-    'Conservador severo': 'Esse perfil costuma priorizar estabilidade e protecao do patrimonio, evitando grandes oscilacoes.',
-    'Conservador moderado': 'Esse perfil prioriza seguranca, mas pode aceitar pequenas exposicoes a risco com controle.',
-    Moderado: 'Esse perfil busca equilibrio entre seguranca e crescimento, tolerando riscos moderados.',
-    'Medio-alto risco': 'Esse perfil aceita uma parcela maior de risco em busca de potencial de retorno, mantendo diversificacao.',
-    'Alto risco': 'Esse perfil demonstra conforto com maior volatilidade e foco de longo prazo, sem abrir mao de diversificacao.',
+    'Conservador severo': 'Esse perfil costuma priorizar estabilidade e proteção do patrimônio, evitando grandes oscilações.',
+    'Conservador moderado': 'Esse perfil prioriza segurança, mas pode aceitar pequenas exposições a risco com controle.',
+    Moderado: 'Esse perfil busca equilíbrio entre segurança e crescimento, tolerando riscos moderados.',
+    'Médio-alto risco': 'Esse perfil aceita uma parcela maior de risco em busca de potencial de retorno, mantendo diversificação.',
+    'Alto risco': 'Esse perfil demonstra conforto com maior volatilidade e foco de longo prazo, sem abrir mão de diversificação.',
   };
   return descricoes[perfil] || '';
 }
@@ -489,12 +504,12 @@ function renderizarResultadoPerfilSimplificado() {
           <small>${obterDescricaoPontuacaoPerfil(Number(p.score || p.profileScore || 0))}</small>
         </article>
         <article>
-          <span>Renda disponivel</span>
+          <span>Renda disponível</span>
           <strong>${formatCurrency(p.availableIncome)}</strong>
-          <small>Valor estimado apos despesas mensais.</small>
+          <small>Valor estimado após despesas mensais.</small>
         </article>
         <article>
-          <span>Reserva de emergencia</span>
+          <span>Reserva de emergência</span>
           <strong>${p.emergencyReserveMonths} meses</strong>
           <small>${p.emergencyReserveStatus}</small>
         </article>
@@ -502,8 +517,8 @@ function renderizarResultadoPerfilSimplificado() {
 
       <section class="profile-result-diagnosis">
         <div class="profile-result-section-title">
-          <span>Diagnostico inicial</span>
-          <strong>Pontos de atencao e leitura comportamental</strong>
+          <span>Diagnóstico inicial</span>
+          <strong>Pontos de atenção e leitura comportamental</strong>
         </div>
         <div class="profile-diagnosis-list">
           ${p.diagnosis.map((item) => `<article><span></span><p>${item}</p></article>`).join('')}
@@ -514,7 +529,7 @@ function renderizarResultadoPerfilSimplificado() {
         <div><span>Objetivo principal</span><strong>${p.mainGoal || '-'}</strong></div>
         <div><span>Horizonte</span><strong>${p.goalMonths || '-'} meses</strong></div>
         <div><span>Conhecimento</span><strong>${formatarOpcaoPerfil(p.knowledgeLevel || '-')}</strong></div>
-        <div><span>Tolerancia a risco</span><strong>${formatarOpcaoPerfil(p.riskTolerance || '-')}</strong></div>
+        <div><span>Tolerância a risco</span><strong>${formatarOpcaoPerfil(p.riskTolerance || '-')}</strong></div>
       </div>
     </div>
   `;
@@ -527,9 +542,9 @@ function renderizarEditorPerfil() {
   box.innerHTML = `
     <form id="profileEditForm" class="profile-edit-form">
       <div class="profile-edit-banner">
-        <span class="section-kicker">Edicao do perfil</span>
+        <span class="section-kicker">Edição do perfil</span>
         <strong>Atualize os dados que realmente mudaram</strong>
-        <p>O score do perfil sera recalculado quando voce salvar as alteracoes.</p>
+        <p>O score do perfil será recalculado quando você salvar as alterações.</p>
       </div>
       <div class="profile-edit-fields">
         ${perguntasPerfil.map(renderizarCampoEdicaoPerfil).join('')}
@@ -632,7 +647,7 @@ function renderizarPerguntaPerfil() {
     <div class="perfil-card-interno">
       <img class="perfil-logo" src="assets/logo.png" alt="FMP Invest" />
       <h3>Perfil do Investidor</h3>
-      <p>Responda em menos de 2 minutos para receber uma sugestao de perfil e primeiros passos.</p>
+      <p>Responda em menos de 2 minutos para receber uma sugestão de perfil e primeiros passos.</p>
       <div class="perfil-topo">
         <span>Pergunta ${indicePerguntaAtual + 1} de ${totalPerguntas}</span>
         <span>${progresso}%</span>
@@ -645,7 +660,7 @@ function renderizarPerguntaPerfil() {
       ${campoResposta}
       <div class="perfil-acoes">
         <button type="button" class="secundario" id="btnVoltarPerfil" ${indicePerguntaAtual === 0 ? 'disabled' : ''}>Voltar</button>
-        <button type="button" id="btnProximoPerfil" ${respostaValida ? '' : 'disabled'}>Proximo</button>
+        <button type="button" id="btnProximoPerfil" ${respostaValida ? '' : 'disabled'}>Próximo</button>
       </div>
     </div>
   `;
@@ -703,7 +718,7 @@ function renderizarFimQuestionarioPerfil() {
   container.innerHTML = `
     <div class="perfil-card-interno">
       <img class="perfil-logo" src="assets/logo.png" alt="FMP Invest" />
-      <h3>Questionario finalizado</h3>
+      <h3>Questionário finalizado</h3>
       <p>Revise as respostas e gere seu resultado de perfil.</p>
       <ul class="perfil-resumo-lista">
         ${perguntasPerfil.map((pergunta) => {
@@ -818,7 +833,7 @@ function atualizarResumoDashboard() {
   const acoes = document.getElementById('overviewActionList');
 
   if (perfilNome) perfilNome.textContent = state.perfilInvestidor?.perfil || '-';
-  if (perfilPontuacao) perfilPontuacao.textContent = state.perfilInvestidor ? `Perfil de ${state.perfilInvestidor.userName}` : 'Questionario pendente';
+  if (perfilPontuacao) perfilPontuacao.textContent = state.perfilInvestidor ? `Perfil de ${state.perfilInvestidor.userName}` : 'Questionário pendente';
   if (totalInvestido) totalInvestido.textContent = formatCurrency(metricas?.totalInvested || state.assets.reduce((soma, asset) => soma + Number(asset.value || 0), 0));
   if (ativosCount) ativosCount.textContent = String(metricas?.assetsCount || state.assets.length || 0);
   if (scoreCarteira) scoreCarteira.textContent = String(metricas?.score || 0);
@@ -938,10 +953,10 @@ function dispararFogosDeArtificio() {
 
 function obterDescricaoCategoria(categoria) {
   const descricoes = {
-    acoes: 'Ativos de renda variavel ligados a empresas. Podem oscilar bastante e exigem diversificacao.',
-    'renda fixa': 'Investimentos com regras de rentabilidade mais previsiveis, geralmente usados para seguranca e reserva.',
-    cripto: 'Ativos digitais de alta volatilidade. No sistema, sao tratados como alto risco.',
-    'fundos imobiliarios': 'Fundos negociados em bolsa que investem no setor imobiliario e podem gerar renda recorrente.',
+    acoes: 'Ativos de renda variável ligados a empresas. Podem oscilar bastante e exigem diversificação.',
+    'renda fixa': 'Investimentos com regras de rentabilidade mais previsíveis, geralmente usados para segurança e reserva.',
+    cripto: 'Ativos digitais de alta volatilidade. No sistema, são tratados como alto risco.',
+    'fundos imobiliarios': 'Fundos negociados em bolsa que investem no setor imobiliário e podem gerar renda recorrente.',
   };
   return descricoes[categoria] || '';
 }
@@ -1061,9 +1076,9 @@ function renderizarCamposFiis(container) {
         <span class="asset-entry-chip">Renda recorrente</span>
       </div>
       <div class="asset-entry-section">
-        <div class="asset-entry-section-title"><strong>Identificacao</strong><span>Selecione o fundo e classifique seu segmento.</span></div>
-        <label>Tipo de operacao<select id="assetOperation" required><option value="compra">Compra</option><option value="venda" disabled>Venda (em breve)</option></select></label>
-        <label>Tipo de ativo<select id="assetFiiAssetType" required><option value="fundos imobiliarios">Fundos Imobiliarios</option></select></label>
+        <div class="asset-entry-section-title"><strong>Identificação</strong><span>Selecione o fundo e classifique seu segmento.</span></div>
+        <label>Tipo de operação<select id="assetOperation" required><option value="compra">Compra</option><option value="venda" disabled>Venda (em breve)</option></select></label>
+        <label>Tipo de ativo<select id="assetFiiAssetType" required><option value="fundos imobiliarios">Fundos Imobiliários</option></select></label>
         <label>Fundo imobiliario<select id="assetFiiTicker" required><option value="">Selecione</option><option value="MXRF11">MXRF11</option><option value="HGLG11">HGLG11</option><option value="KNRI11">KNRI11</option><option value="XPML11">XPML11</option><option value="VISC11">VISC11</option><option value="BCFF11">BCFF11</option><option value="XPLG11">XPLG11</option><option value="HGRU11">HGRU11</option><option value="KNSC11">KNSC11</option><option value="Outra">Outra</option></select></label>
         <label id="assetFiiCustomNameWrapper" style="display:none;">Nome do fundo<input id="assetFiiCustomName" type="text" placeholder="Digite o nome do fundo" /></label>
         <label>Tipo de FII<select id="assetFiiType" required><option value="">Selecione</option><option value="papel">Papel</option><option value="tijolo">Tijolo</option><option value="hibrido">Hibrido</option><option value="fundo de fundos">Fundo de fundos</option><option value="desenvolvimento">Desenvolvimento</option><option value="outro">Outro</option></select></label>
@@ -1076,12 +1091,12 @@ function renderizarCamposFiis(container) {
         <label>Preco por cota<input id="assetUnitPrice" type="number" min="0.01" step="0.01" required /></label>
         <label>Outros custos<input id="assetOtherCosts" type="number" min="0" step="0.01" value="0" /></label>
         <label>Dividend yield mensal<input id="assetDyMonthly" type="text" placeholder="Ex: 0,8" /></label>
-        <label>Objetivo do ativo<select id="assetObjective" required><option value="">Selecione</option><option value="renda mensal">Renda mensal</option><option value="diversificacao">Diversificacao</option><option value="longo prazo">Longo prazo</option><option value="especulacao">Especulacao</option></select></label>
+        <label>Objetivo do ativo<select id="assetObjective" required><option value="">Selecione</option><option value="renda mensal">Renda mensal</option><option value="diversificacao">Diversificação</option><option value="longo prazo">Longo prazo</option><option value="especulacao">Especulação</option></select></label>
       </div>
       <div class="asset-entry-summary">
         <label>Valor total<input id="assetTotalValueDisplay" type="text" value="${formatCurrency(0)}" disabled /><input id="assetValue" type="hidden" value="0" /></label>
-        <label>Nivel de risco<input id="assetRiskDisplay" type="text" value="Medio" disabled /><input id="assetRisk" type="hidden" value="medio" /></label>
-        <div class="asset-summary-note"><strong>Liquidez</strong><span>FIIs costumam ter negociacao em bolsa.</span></div>
+        <label>Nível de risco<input id="assetRiskDisplay" type="text" value="Médio" disabled /><input id="assetRisk" type="hidden" value="medio" /></label>
+        <div class="asset-summary-note"><strong>Liquidez</strong><span>FIIs costumam ter negociação em bolsa.</span></div>
       </div>
     </div>
   `;
@@ -1100,7 +1115,7 @@ function renderizarCamposFiis(container) {
   const atualizarRisco = () => {
     const risco = definirRiscoFii(objectiveEl.value, typeEl.value);
     riskHidden.value = risco;
-    riskDisplay.value = risco === 'alto' ? 'Alto' : 'Medio';
+    riskDisplay.value = risco === 'alto' ? 'Alto' : 'Médio';
   };
 
   tickerEl.addEventListener('change', () => {
@@ -1156,17 +1171,17 @@ function validarFiis(dados) {
   const quantidade = Number(dados.quantity ?? dados.quantidadeCotas);
   const dy = dados.dyMonthly === null || dados.dyMonthly === undefined || dados.dyMonthly === '' ? null : Number(dados.dyMonthly);
 
-  if (dados.operation !== 'compra') return 'Apenas operacao de compra esta disponivel para FIIs.';
-  if (!dados.fiiTicker) return 'Fundo imobiliario e obrigatorio.';
+  if (dados.operation !== 'compra') return 'Apenas operação de compra está disponível para FIIs.';
+  if (!dados.fiiTicker) return 'Fundo imobiliário é obrigatório.';
   if (dados.fiiTicker === 'Outra' && !dados.fiiCustomName) return 'Informe o nome do fundo.';
-  if (!dados.purchaseDate) return 'Data da compra e obrigatoria.';
+  if (!dados.purchaseDate) return 'Data da compra é obrigatória.';
   if (!(quantidade > 0)) return 'Quantidade de cotas deve ser maior que zero.';
-  if (!(preco > 0)) return 'Valor invalido para preco em R$.';
-  if (custos < 0) return 'Outros custos nao podem ser negativos.';
-  if (!dados.fiiType) return 'Tipo de FII e obrigatorio.';
-  if (!dados.segment) return 'Segmento e obrigatorio.';
-  if (!dados.objective) return 'Objetivo do ativo e obrigatorio.';
-  if (dy !== null && dy < 0) return 'Dividend yield mensal nao pode ser negativo.';
+  if (!(preco > 0)) return 'Valor inválido para preço em R$.';
+  if (custos < 0) return 'Outros custos não podem ser negativos.';
+  if (!dados.fiiType) return 'Tipo de FII é obrigatório.';
+  if (!dados.segment) return 'Segmento é obrigatório.';
+  if (!dados.objective) return 'Objetivo do ativo é obrigatório.';
+  if (dy !== null && dy < 0) return 'Dividend yield mensal não pode ser negativo.';
   return null;
 }
 
@@ -1196,10 +1211,10 @@ function montarAtivoFiis(base, getValue, getNumber) {
     ...base,
     category: 'fundos imobiliarios',
     type: 'fundo imobiliario',
-    categoria: 'Fundos Imobiliarios',
+    categoria: 'Fundos Imobiliários',
     operacao: getValue('assetOperation') || 'compra',
     operation: getValue('assetOperation') || 'compra',
-    tipoAtivo: 'Fundos Imobiliarios',
+    tipoAtivo: 'Fundos Imobiliários',
     name: nomeFinal,
     nome: nomeFinal,
     fiiTicker,
@@ -1260,10 +1275,10 @@ function renderizarCamposRendaFixa(container) {
 
       <div class="fixed-income-section">
         <div class="fixed-income-section-title">
-          <strong>Identificacao</strong>
+          <strong>Identificação</strong>
           <span>Informe como o ativo aparece na corretora.</span>
         </div>
-        <label>Tipo de operacao
+        <label>Tipo de operação
           <select id="assetOperation" required>
             <option value="compra">Compra</option>
             <option value="venda" disabled>Venda (em breve)</option>
@@ -1331,7 +1346,7 @@ function renderizarCamposRendaFixa(container) {
             <option value="">Selecione</option><option value="sim">Sim</option><option value="nao">Nao</option><option value="nao se aplica">Nao se aplica</option>
           </select>
         </label>
-        <label>Nivel de risco
+        <label>Nível de risco
           <input id="assetRiskDisplay" type="text" disabled />
           <input id="assetRisk" type="hidden" />
         </label>
@@ -1358,7 +1373,7 @@ function renderizarCamposRendaFixa(container) {
   const atualizarRisco = () => {
     const risco = calcularRiscoRendaFixa(typeEl.value, fgcEl.value);
     riskEl.value = risco;
-    riskDisplayEl.value = risco === 'baixo' ? 'Baixo' : 'Medio';
+    riskDisplayEl.value = risco === 'baixo' ? 'Baixo' : 'Médio';
   };
 
   const atualizarEmissor = () => {
@@ -1406,29 +1421,29 @@ function renderizarCamposAcoes(container) {
   container.innerHTML = `
     <div class="asset-entry-shell asset-entry-stocks">
       <div class="asset-entry-header">
-        <div><span class="section-kicker">Acoes</span><strong>Dados da empresa</strong></div>
+        <div><span class="section-kicker">Ações</span><strong>Dados da empresa</strong></div>
         <span class="asset-entry-chip">Bolsa de valores</span>
       </div>
       <div class="asset-entry-section">
-        <div class="asset-entry-section-title"><strong>Identificacao</strong><span>Selecione o ticker, setor e objetivo da posicao.</span></div>
-        <label>Tipo de operacao<select id="assetOperation" required><option value="compra">Compra</option><option value="venda" disabled>Venda (em breve)</option></select></label>
-        <label>Tipo de ativo<select id="assetStockType" required><option value="acoes">Acoes</option></select></label>
+        <div class="asset-entry-section-title"><strong>Identificação</strong><span>Selecione o ticker, setor e objetivo da posição.</span></div>
+        <label>Tipo de operação<select id="assetOperation" required><option value="compra">Compra</option><option value="venda" disabled>Venda (em breve)</option></select></label>
+        <label>Tipo de ativo<select id="assetStockType" required><option value="acoes">Ações</option></select></label>
         <label>Ativo<select id="assetTicker" required><option value="">Selecione</option><option value="PETR4">PETR4</option><option value="VALE3">VALE3</option><option value="ITUB4">ITUB4</option><option value="BBAS3">BBAS3</option><option value="WEGE3">WEGE3</option><option value="BBDC4">BBDC4</option><option value="ABEV3">ABEV3</option><option value="MGLU3">MGLU3</option><option value="Outra">Outra</option></select></label>
-        <label id="assetStockCustomNameWrapper" style="display:none;">Nome da acao / empresa<input id="assetStockCustomName" type="text" placeholder="Digite o nome da acao ou empresa" /></label>
-        <label>Setor<select id="assetSector" required><option value="">Selecione</option><option value="bancos">Bancos</option><option value="energia">Energia</option><option value="commodities">Commodities</option><option value="consumo">Consumo</option><option value="tecnologia">Tecnologia</option><option value="varejo">Varejo</option><option value="saude">Saude</option><option value="industrial">Industrial</option><option value="outros">Outros</option></select></label>
-        <label>Objetivo do ativo<select id="assetObjective" required><option value="">Selecione</option><option value="dividendos">Dividendos</option><option value="crescimento">Crescimento</option><option value="longo prazo">Longo prazo</option><option value="especulacao">Especulacao</option></select></label>
+        <label id="assetStockCustomNameWrapper" style="display:none;">Nome da ação / empresa<input id="assetStockCustomName" type="text" placeholder="Digite o nome da ação ou empresa" /></label>
+        <label>Setor<select id="assetSector" required><option value="">Selecione</option><option value="bancos">Bancos</option><option value="energia">Energia</option><option value="commodities">Commodities</option><option value="consumo">Consumo</option><option value="tecnologia">Tecnologia</option><option value="varejo">Varejo</option><option value="saude">Saúde</option><option value="industrial">Industrial</option><option value="outros">Outros</option></select></label>
+        <label>Objetivo do ativo<select id="assetObjective" required><option value="">Selecione</option><option value="dividendos">Dividendos</option><option value="crescimento">Crescimento</option><option value="longo prazo">Longo prazo</option><option value="especulacao">Especulação</option></select></label>
       </div>
       <div class="asset-entry-section">
-        <div class="asset-entry-section-title"><strong>Compra</strong><span>Preencha quantidade, preco medio e custos.</span></div>
+        <div class="asset-entry-section-title"><strong>Compra</strong><span>Preencha quantidade, preço médio e custos.</span></div>
         <label>Data da compra<input id="assetPurchaseDate" type="date" value="${hoje}" required /></label>
         <label>Quantidade<input id="assetQuantity" type="number" min="1" step="1" required /></label>
-        <label>Preco por acao<input id="assetUnitPrice" type="number" min="0.01" step="0.01" required /></label>
+        <label>Preço por ação<input id="assetUnitPrice" type="number" min="0.01" step="0.01" required /></label>
         <label>Outros custos<input id="assetOtherCosts" type="number" min="0" step="0.01" value="0" /></label>
       </div>
       <div class="asset-entry-summary">
         <label>Valor total<input id="assetTotalValueDisplay" type="text" value="${formatCurrency(0)}" disabled /><input id="assetValue" type="hidden" value="0" /></label>
-        <label>Nivel de risco<input id="assetRiskDisplay" type="text" value="Medio" disabled /><input id="assetRisk" type="hidden" value="medio" /></label>
-        <div class="asset-summary-note"><strong>Liquidez</strong><span>Ativo negociado em mercado secundario.</span></div>
+        <label>Nível de risco<input id="assetRiskDisplay" type="text" value="Médio" disabled /><input id="assetRisk" type="hidden" value="medio" /></label>
+        <div class="asset-summary-note"><strong>Liquidez</strong><span>Ativo negociado em mercado secundário.</span></div>
       </div>
     </div>
   `;
@@ -1452,7 +1467,7 @@ function renderizarCamposAcoes(container) {
   objectiveEl.addEventListener('change', () => {
     const risco = definirRiscoAcao(objectiveEl.value);
     riskHidden.value = risco;
-    riskDisplay.value = risco === 'alto' ? 'Alto' : 'Medio';
+    riskDisplay.value = risco === 'alto' ? 'Alto' : 'Médio';
   });
 
   [qtyEl, priceEl, costsEl].forEach((el) => el.addEventListener('input', calcularValorTotalAcoes));
@@ -1480,16 +1495,16 @@ function definirRiscoAcao(objetivo) {
 }
 
 function validarAcoes(dados) {
-  if (dados.operation !== 'compra') return 'Apenas operacao de compra esta disponivel para acoes.';
-  if (!dados.stockTicker) return 'Ativo de acao e obrigatorio.';
-  if (dados.stockTicker === 'Outra' && !dados.stockCustomName) return 'Informe o nome da acao / empresa.';
-  if (!dados.purchaseDate) return 'Data da compra e obrigatoria.';
+  if (dados.operation !== 'compra') return 'Apenas operação de compra está disponível para ações.';
+  if (!dados.stockTicker) return 'Ativo de ação é obrigatório.';
+  if (dados.stockTicker === 'Outra' && !dados.stockCustomName) return 'Informe o nome da ação / empresa.';
+  if (!dados.purchaseDate) return 'Data da compra é obrigatória.';
   if (!(dados.quantity > 0)) return 'Quantidade deve ser maior que zero.';
-  if (!(dados.unitPrice > 0)) return 'Valor invalido para preco em R$.';
-  if (dados.otherCosts < 0) return 'Outros custos nao podem ser negativos.';
+  if (!(dados.unitPrice > 0)) return 'Valor inválido para preço em R$.';
+  if (dados.otherCosts < 0) return 'Outros custos não podem ser negativos.';
   if (!(dados.value > 0)) return 'Valor total deve ser maior que zero.';
-  if (!dados.objective) return 'Objetivo do ativo e obrigatorio.';
-  if (!dados.sector) return 'Setor e obrigatorio.';
+  if (!dados.objective) return 'Objetivo do ativo é obrigatório.';
+  if (!dados.sector) return 'Setor é obrigatório.';
   return null;
 }
 
@@ -1510,10 +1525,10 @@ function montarAtivoAcoes(base, getValue, getNumber) {
     ...base,
     category: 'acoes',
     type: 'acao',
-    categoria: 'Acoes',
+    categoria: 'Ações',
     operacao: getValue('assetOperation') || 'compra',
     operation: getValue('assetOperation') || 'compra',
-    tipoAtivo: 'Acoes',
+    tipoAtivo: 'Ações',
     name: nomeFinal,
     nome: nomeFinal,
     stockTicker,
@@ -1549,7 +1564,7 @@ function montarAtivoAcoes(base, getValue, getNumber) {
 function formatarDetalhesAcoes(ativo) {
   const compra = ativo.purchaseDate ? new Date(`${ativo.purchaseDate}T00:00:00`).toLocaleDateString('pt-BR') : '-';
   const custos = Number(ativo.outrosCustos || 0);
-  return `Setor: ${ativo.sector}<br>Quantidade: ${ativo.quantity}<br>Preco unitario: ${formatCurrency(ativo.precoUnitario || ativo.averagePrice)}<br>Outros custos: ${formatCurrency(custos)}<br>Compra: ${compra}`;
+  return `Setor: ${ativo.sector}<br>Quantidade: ${ativo.quantity}<br>Preço unitário: ${formatCurrency(ativo.precoUnitario || ativo.averagePrice)}<br>Outros custos: ${formatCurrency(custos)}<br>Compra: ${compra}`;
 }
 
 function atualizarCamposPorIndexador(indexador) {
@@ -1562,7 +1577,7 @@ function atualizarCamposPorIndexador(indexador) {
     'ipca+': `<label>Taxa acima do IPCA ao ano (%)<input id="assetIpcaRate" type="number" min="0" step="0.01" required /></label>`,
     prefixado: `<label>Taxa prefixada ao ano (%)<input id="assetPrefixedRate" type="number" min="0" step="0.01" required /></label>`,
     selic: `<label>Percentual da Selic (%)<input id="assetSelicPercent" type="number" min="0.01" step="0.01" required /></label>`,
-    outro: `<label>Descricao da rentabilidade<input id="assetYieldDescription" type="text" placeholder="Ex: rentabilidade informada manualmente" required /></label>`,
+    outro: `<label>Descrição da rentabilidade<input id="assetYieldDescription" type="text" placeholder="Ex: rentabilidade informada manualmente" required /></label>`,
   };
   container.innerHTML = campos[indexador] || '';
 }
@@ -1598,29 +1613,29 @@ function formatarRentabilidadeRendaFixa(ativo) {
 }
 
 function validarRendaFixa(dados) {
-  if (dados.operation !== 'compra') return 'Apenas operacao de compra esta disponivel no momento.';
-  if (!dados.fixedIncomeType) return 'Tipo de ativo de renda fixa e obrigatorio.';
-  if (!dados.name) return 'Nome do titulo e obrigatorio.';
-  if (dados.fixedIncomeType !== 'tesouro direto' && !dados.issuer) return 'Emissor e obrigatorio para esse tipo de ativo.';
-  if (!dados.indexer) return 'Indexador e obrigatorio.';
+  if (dados.operation !== 'compra') return 'Apenas operação de compra está disponível no momento.';
+  if (!dados.fixedIncomeType) return 'Tipo de ativo de renda fixa é obrigatório.';
+  if (!dados.name) return 'Nome do título é obrigatório.';
+  if (dados.fixedIncomeType !== 'tesouro direto' && !dados.issuer) return 'Emissor é obrigatório para esse tipo de ativo.';
+  if (!dados.indexer) return 'Indexador é obrigatório.';
   if (!(dados.value > 0)) return 'Valor investido deve ser maior que zero.';
-  if (!dados.purchaseDate) return 'Data da compra e obrigatoria.';
-  if (!dados.liquidityDaily && !dados.maturityDate) return 'Data de vencimento e obrigatoria sem liquidez diaria.';
-  if (dados.maturityDate && dados.purchaseDate && dados.maturityDate < dados.purchaseDate) return 'Data de vencimento nao pode ser anterior a data da compra.';
-  if (!['baixo', 'medio'].includes(dados.risk)) return 'Renda fixa nao pode ter risco alto.';
+  if (!dados.purchaseDate) return 'Data da compra é obrigatória.';
+  if (!dados.liquidityDaily && !dados.maturityDate) return 'Data de vencimento é obrigatória sem liquidez diária.';
+  if (dados.maturityDate && dados.purchaseDate && dados.maturityDate < dados.purchaseDate) return 'Data de vencimento não pode ser anterior à data da compra.';
+  if (!['baixo', 'medio'].includes(dados.risk)) return 'Renda fixa não pode ter risco alto.';
 
   const taxas = dados.rentabilidade || {};
   const taxaValida = (v) => v === null || Number(v) >= 0;
-  if (!taxaValida(taxas.taxaAdicional) || !taxaValida(taxas.taxaIpca) || !taxaValida(taxas.taxaPrefixada)) return 'Taxas de rentabilidade nao podem ser negativas.';
+  if (!taxaValida(taxas.taxaAdicional) || !taxaValida(taxas.taxaIpca) || !taxaValida(taxas.taxaPrefixada)) return 'Taxas de rentabilidade não podem ser negativas.';
 
   if (dados.indexer === 'cdi' || dados.indexer === 'cdi+') {
     if (!(Number(taxas.percentualCdi) > 0)) return 'Percentual do CDI deve ser maior que zero.';
   }
-  if (dados.indexer === 'cdi+' && taxas.taxaAdicional === null) return 'Taxa adicional ao ano e obrigatoria para CDI+.';
-  if (dados.indexer === 'ipca+' && taxas.taxaIpca === null) return 'Taxa acima do IPCA e obrigatoria.';
-  if (dados.indexer === 'prefixado' && taxas.taxaPrefixada === null) return 'Taxa prefixada ao ano e obrigatoria.';
+  if (dados.indexer === 'cdi+' && taxas.taxaAdicional === null) return 'Taxa adicional ao ano é obrigatória para CDI+.';
+  if (dados.indexer === 'ipca+' && taxas.taxaIpca === null) return 'Taxa acima do IPCA é obrigatória.';
+  if (dados.indexer === 'prefixado' && taxas.taxaPrefixada === null) return 'Taxa prefixada ao ano é obrigatória.';
   if (dados.indexer === 'selic' && !(Number(taxas.percentualSelic) > 0)) return 'Percentual da Selic deve ser maior que zero.';
-  if (dados.indexer === 'outro' && !String(taxas.descricao || '').trim()) return 'Descricao da rentabilidade e obrigatoria.';
+  if (dados.indexer === 'outro' && !String(taxas.descricao || '').trim()) return 'Descrição da rentabilidade é obrigatória.';
   return null;
 }
 
@@ -1633,15 +1648,15 @@ function renderizarCamposCripto(container) {
         <span class="asset-entry-chip danger">Alta volatilidade</span>
       </div>
       <div class="asset-entry-section">
-        <div class="asset-entry-section-title"><strong>Identificacao</strong><span>Registre o ativo, objetivo e data da compra.</span></div>
-        <label>Tipo de operacao<select id="assetOperation" required><option value="compra">Compra</option><option value="venda" disabled>Venda (em breve)</option></select></label>
+        <div class="asset-entry-section-title"><strong>Identificação</strong><span>Registre o ativo, objetivo e data da compra.</span></div>
+        <label>Tipo de operação<select id="assetOperation" required><option value="compra">Compra</option><option value="venda" disabled>Venda (em breve)</option></select></label>
         <label>Tipo de ativo<select id="assetCryptoType" required><option value="criptomoedas">Criptomoedas</option></select></label>
         <label>Ativo<select id="assetCryptoName" required><option value="">Selecione</option><option value="Bitcoin">Bitcoin</option><option value="Ethereum">Ethereum</option><option value="Solana">Solana</option><option value="BNB">BNB</option><option value="XRP">XRP</option><option value="Cardano">Cardano</option><option value="Dogecoin">Dogecoin</option><option value="Outra">Outra</option></select></label>
         <label id="assetCryptoCustomNameWrapper" style="display:none;">Nome da criptomoeda<input id="assetCryptoCustomName" type="text" placeholder="Digite o nome da criptomoeda" /></label>
-        <label>Objetivo do ativo<select id="assetObjective" required><option value="">Selecione</option><option value="reserva de valor">Reserva de valor</option><option value="longo prazo">Longo prazo</option><option value="especulacao">Especulacao</option></select></label>
+        <label>Objetivo do ativo<select id="assetObjective" required><option value="">Selecione</option><option value="reserva de valor">Reserva de valor</option><option value="longo prazo">Longo prazo</option><option value="especulacao">Especulação</option></select></label>
       </div>
       <div class="asset-entry-section">
-        <div class="asset-entry-section-title"><strong>Compra</strong><span>Use o preco medio em reais e custos da operacao.</span></div>
+        <div class="asset-entry-section-title"><strong>Compra</strong><span>Use o preço médio em reais e custos da operação.</span></div>
         <label>Data da compra<input id="assetPurchaseDate" type="date" value="${hoje}" required /></label>
         <label>Quantidade<input id="assetQuantity" type="text" inputmode="decimal" placeholder="Ex: 0,005" required /></label>
         <label>Preco em R$<input id="assetUnitPrice" type="text" inputmode="decimal" placeholder="Ex: 350000,00" required /></label>
@@ -1649,8 +1664,8 @@ function renderizarCamposCripto(container) {
       </div>
       <div class="asset-entry-summary">
         <label>Valor total<input id="assetTotalValueDisplay" type="text" value="${formatCurrency(0)}" disabled /><input id="assetValue" type="hidden" value="0" /></label>
-        <label>Nivel de risco<input id="assetRiskDisplay" type="text" value="Alto" disabled /><input id="assetRisk" type="hidden" value="alto" /></label>
-        <div class="asset-summary-note danger"><strong>Atenção</strong><span>Categoria sensivel a volatilidade e concentracao.</span></div>
+        <label>Nível de risco<input id="assetRiskDisplay" type="text" value="Alto" disabled /><input id="assetRisk" type="hidden" value="alto" /></label>
+        <div class="asset-summary-note danger"><strong>Atenção</strong><span>Categoria sensível à volatilidade e concentração.</span></div>
       </div>
     </div>
   `;
@@ -1695,14 +1710,14 @@ function lerNumeroCripto(id, fallback = 0) {
 }
 
 function validarCripto(dados) {
-  if (dados.operation !== 'compra') return 'Apenas operacao de compra esta disponivel para criptomoedas.';
+  if (dados.operation !== 'compra') return 'Apenas operação de compra está disponível para criptomoedas.';
   if (!dados.cryptoAsset) return 'Selecione um ativo de criptomoeda.';
   if (dados.cryptoAsset === 'Outra' && !dados.cryptoCustomName) return 'Informe o nome da criptomoeda.';
-  if (!dados.objective) return 'Objetivo do ativo e obrigatorio.';
-  if (!dados.purchaseDate) return 'Data da compra e obrigatoria.';
+  if (!dados.objective) return 'Objetivo do ativo é obrigatório.';
+  if (!dados.purchaseDate) return 'Data da compra é obrigatória.';
   if (!(dados.quantity > 0)) return 'Quantidade deve ser maior que zero.';
-  if (!(dados.unitPrice > 0)) return 'Valor invalido para preco em R$.';
-  if (dados.otherCosts < 0) return 'Outros custos nao podem ser negativos.';
+  if (!(dados.unitPrice > 0)) return 'Valor inválido para preço em R$.';
+  if (dados.otherCosts < 0) return 'Outros custos não podem ser negativos.';
   if (!(dados.value > 0)) return 'Valor total deve ser maior que zero.';
   return null;
 }
@@ -1780,7 +1795,7 @@ function validarAtivoPorCategoria(categoria, dados) {
     return validarFiis(dados);
   }
 
-  if (!dados.name) return 'Nome do ativo e obrigatorio.';
+  if (!dados.name) return 'Nome do ativo é obrigatório.';
   if (!(dados.value > 0)) return 'Valor investido deve ser maior que zero.';
 
   return null;
@@ -1890,7 +1905,7 @@ function dadosPrincipaisAtivo(asset) {
     const vencimento = asset.maturityDate && asset.maturityDate !== 'Sem vencimento'
       ? new Date(`${asset.maturityDate}T00:00:00`).toLocaleDateString('pt-BR')
       : 'Sem vencimento';
-    return `Tipo: ${asset.fixedIncomeType || asset.titleType}<br>Emissor: ${asset.issuer || '-'}<br>Indexador: ${asset.indexer || '-'}<br>Rentabilidade: ${asset.yieldInfo}<br>Forma: ${asset.form || '-'}<br>Liquidez: ${asset.liquidity === 'diaria' ? 'Diaria' : 'No vencimento'}<br>Vencimento: ${vencimento}<br>FGC: ${asset.fgc}<br>Compra: ${compra}`;
+    return `Tipo: ${asset.fixedIncomeType || asset.titleType}<br>Emissor: ${asset.issuer || '-'}<br>Indexador: ${asset.indexer || '-'}<br>Rentabilidade: ${asset.yieldInfo}<br>Forma: ${asset.form || '-'}<br>Liquidez: ${asset.liquidity === 'diaria' ? 'Diária' : 'No vencimento'}<br>Vencimento: ${vencimento}<br>FGC: ${asset.fgc}<br>Compra: ${compra}`;
   }
   if (categoria === 'cripto') {
     return formatarDetalhesCripto(asset);
@@ -1920,10 +1935,10 @@ function obterPerfilAtivoTabela(asset) {
 
 function formatarCategoriaAtivo(categoria) {
   const nomes = {
-    acoes: 'Acoes',
+    acoes: 'Ações',
     'renda fixa': 'Renda Fixa',
     cripto: 'Cripto',
-    'fundos imobiliarios': 'Fundos Imobiliarios',
+    'fundos imobiliarios': 'Fundos Imobiliários',
   };
   return nomes[categoria] || categoria;
 }
@@ -2073,10 +2088,10 @@ function iniciarEdicaoAtivo(index) {
   preencherFormularioEdicaoAtivo({ ...asset, category: categoria });
 
   const submit = document.querySelector('.asset-submit-btn');
-  if (submit) submit.textContent = 'Salvar alteracoes';
+  if (submit) submit.textContent = 'Salvar alterações';
   document.getElementById('assetForm')?.classList.add('asset-form-editing');
   document.getElementById('assetCancelEditBtn')?.classList.remove('dashboard-hidden');
-  setMessage(document.getElementById('assetMessage'), `Editando ${asset.name}. Ajuste os campos e salve as alteracoes.`, 'success');
+  setMessage(document.getElementById('assetMessage'), `Editando ${asset.name}. Ajuste os campos e salve as alterações.`, 'success');
 }
 
 function encerrarEdicaoAtivo() {
@@ -2089,33 +2104,33 @@ function encerrarEdicaoAtivo() {
 
 function obterClassificacaoScore(score) {
   if (score <= 39) return 'Carteira desorganizada';
-  if (score <= 59) return 'Carteira fragil';
-  if (score <= 79) return 'Carteira razoavel';
+  if (score <= 59) return 'Carteira frágil';
+  if (score <= 79) return 'Carteira razoável';
   return 'Carteira bem estruturada';
 }
 
 function obterDiagnosticoScore(score, metricas) {
-  if (score <= 39) return 'Carteira desorganizada e desalinhada com boas praticas basicas.';
-  if (score <= 59) return 'Carteira fragil, com baixa diversificacao.';
+  if (score <= 39) return 'Carteira desorganizada e desalinhada com boas práticas básicas.';
+  if (score <= 59) return 'Carteira frágil, com baixa diversificação.';
   if (score <= 79) {
-    if (metricas.maxConcentrationPercent >= 35) return 'Carteira razoavel, porem com concentracao relevante.';
-    return 'Carteira razoavel, com base boa e ajustes pontuais necessarios.';
+    if (metricas.maxConcentrationPercent >= 35) return 'Carteira razoável, porém com concentração relevante.';
+    return 'Carteira razoável, com base boa e ajustes pontuais necessários.';
   }
   return 'Carteira bem estruturada, mas ainda com pontos de melhoria.';
 }
 
 function obterNivelScore(score) {
   if (score <= 39) return 'critico';
-  if (score <= 59) return 'atencao';
+  if (score <= 59) return 'atenção';
   if (score <= 79) return 'bom';
   return 'excelente';
 }
 
 function obterMensagemExecutivaMetricas(score, metricas) {
-  if (score <= 39) return 'A carteira precisa de ajustes estruturais antes de crescer: diversificacao, concentracao e risco devem ser revisados.';
-  if (score <= 59) return 'A carteira ja possui base, mas ainda esta vulneravel a concentracao ou baixa diversificacao.';
-  if (metricas.maxConcentrationPercent >= 35) return 'A estrutura esta razoavel, com atencao especial para o ativo mais concentrado.';
-  return 'A carteira apresenta boa organizacao inicial. Continue acompanhando concentracao, liquidez e risco por categoria.';
+  if (score <= 39) return 'A carteira precisa de ajustes estruturais antes de crescer: diversificação, concentração e risco devem ser revisados.';
+  if (score <= 59) return 'A carteira já possui base, mas ainda está vulnerável à concentração ou baixa diversificação.';
+  if (metricas.maxConcentrationPercent >= 35) return 'A estrutura está razoável, com atenção especial para o ativo mais concentrado.';
+  return 'A carteira apresenta boa organização inicial. Continue acompanhando concentração, liquidez e risco por categoria.';
 }
 
 function renderizarCarteira() {
@@ -2124,7 +2139,7 @@ function renderizarCarteira() {
 
   if (state.assets.length === 0) {
     body.innerHTML = '<tr><td colspan="7" class="empty-row">Nenhum ativo cadastrado. Escolha uma categoria e adicione seu primeiro ativo.</td></tr>';
-    if (cards) cards.innerHTML = '<div class="portfolio-empty-card"><strong>Nenhum investimento cadastrado</strong><span>Adicione ativos para montar a visualizacao premium da carteira.</span></div>';
+    if (cards) cards.innerHTML = '<div class="portfolio-empty-card"><strong>Nenhum investimento cadastrado</strong><span>Adicione ativos para montar a visualização premium da carteira.</span></div>';
     return;
   }
 
@@ -2228,7 +2243,7 @@ async function calcularMetricasCarteira() {
 function renderizarMetricasCarteira() {
   const grid = document.getElementById('metricsGrid');
   if (!state.portfolioMetrics) {
-    grid.innerHTML = '<p>Adicione ativos para visualizar metricas.</p>';
+    grid.innerHTML = '<p>Adicione ativos para visualizar métricas.</p>';
     return;
   }
 
@@ -2241,7 +2256,7 @@ function renderizarMetricasCarteira() {
   grid.innerHTML = `
     <section class="metrics-hero score-${scoreNivel}">
       <div class="metrics-hero-copy">
-        <span class="section-kicker">Diagnostico da carteira</span>
+        <span class="section-kicker">Diagnóstico da carteira</span>
         <h3>${scoreLabel}</h3>
         <p>${mensagemExecutiva}</p>
       </div>
@@ -2257,27 +2272,27 @@ function renderizarMetricasCarteira() {
         <div class="metric-main-item"><strong>Valor total investido</strong><span class="metric-value">${formatCurrency(m.totalInvested)}</span></div>
         <div class="metric-main-item"><strong>Quantidade de ativos</strong><span class="metric-value">${m.assetsCount}</span></div>
         <div class="metric-main-item"><strong>Categorias</strong><span class="metric-value">${m.typesCount}</span></div>
-        <div class="metric-main-item"><strong>Diversificacao</strong><span class="metric-value">${m.diversification}</span></div>
+        <div class="metric-main-item"><strong>Diversificação</strong><span class="metric-value">${m.diversification}</span></div>
       </div>
     </section>
 
     <section class="metrics-section metrics-two-columns">
       <div>
-        <div class="metrics-section-heading"><span>Risco</span><strong>Concentracao e exposicao</strong></div>
+        <div class="metrics-section-heading"><span>Risco</span><strong>Concentração e exposição</strong></div>
         <div class="metric-secondary-grid compact-metrics-grid">
-          <div class="metric-item"><strong>Maior concentracao</strong><span class="metric-value">${m.maxConcentrationPercent.toFixed(2)}%</span></div>
+          <div class="metric-item"><strong>Maior concentração</strong><span class="metric-value">${m.maxConcentrationPercent.toFixed(2)}%</span></div>
           <div class="metric-item"><strong>Ativo dominante</strong><span class="metric-value">${m.topConcentrationAsset}</span></div>
           <div class="metric-item"><strong>Risco alto</strong><span class="metric-value">${m.percentHighRisk.toFixed(2)}%</span></div>
           <div class="metric-item"><strong>Risco geral</strong><span class="metric-value">${m.riskClassification}</span></div>
         </div>
       </div>
       <div>
-        <div class="metrics-section-heading"><span>Alocacao</span><strong>Defensivo x oscilante</strong></div>
+        <div class="metrics-section-heading"><span>Alocação</span><strong>Defensivo x oscilante</strong></div>
         <div class="metric-secondary-grid compact-metrics-grid">
           <div class="metric-item"><strong>Renda fixa</strong><span class="metric-value">${m.percentFixedIncome.toFixed(2)}%</span></div>
-          <div class="metric-item"><strong>Renda variavel</strong><span class="metric-value">${m.percentVariableIncome.toFixed(2)}%</span></div>
-          <div class="metric-item"><strong>Liquidez diaria</strong><span class="metric-value">${m.percentDailyLiquidity.toFixed(2)}%</span></div>
-          <div class="metric-item"><strong>Diagnostico</strong><span class="metric-value">${scoreDiagnostico}</span></div>
+          <div class="metric-item"><strong>Renda variável</strong><span class="metric-value">${m.percentVariableIncome.toFixed(2)}%</span></div>
+          <div class="metric-item"><strong>Liquidez diária</strong><span class="metric-value">${m.percentDailyLiquidity.toFixed(2)}%</span></div>
+          <div class="metric-item"><strong>Diagnóstico</strong><span class="metric-value">${scoreDiagnostico}</span></div>
         </div>
       </div>
     </section>
@@ -2286,7 +2301,7 @@ function renderizarMetricasCarteira() {
 
 function obterDadosGraficoCategorias() {
   const categorias = ['acoes', 'renda fixa', 'cripto', 'fundos imobiliarios'];
-  const labels = ['Acoes', 'Renda Fixa', 'Cripto', 'Fundos Imobiliarios'];
+  const labels = ['Ações', 'Renda Fixa', 'Cripto', 'Fundos Imobiliários'];
   const data = categorias.map((categoria) =>
     state.assets
       .filter((asset) => normalizarCategoria(asset.category) === categoria)
@@ -2302,7 +2317,7 @@ function obterDadosGraficoRendaFixaVariavel() {
   const rendaVariavel = state.assets
     .filter((asset) => ['acoes', 'cripto', 'fundos imobiliarios'].includes(normalizarCategoria(asset.category)))
     .reduce((soma, asset) => soma + Number(asset.value || 0), 0);
-  const labels = ['Renda Fixa', 'Renda Variavel'];
+  const labels = ['Renda Fixa', 'Renda Variável'];
   const data = [rendaFixa, rendaVariavel];
   return { labels, data };
 }
@@ -2320,7 +2335,7 @@ function obterDadosGraficoConcentracao() {
 function obterDadosGraficoRisco() {
   const grupos = [
     { key: 'baixo', label: 'Baixo' },
-    { key: 'medio', label: 'Medio' },
+    { key: 'medio', label: 'Médio' },
     { key: 'alto', label: 'Alto' },
   ];
   return {
@@ -2869,7 +2884,7 @@ function construirMetricasRecomendacoes(ativos, metricas) {
   const percentCrypto = totalInvested > 0 ? (valoresPorCategoria.cripto / totalInvested) * 100 : 0;
   const maxConcentrationPercent = totalInvested > 0 && maiorAtivo ? (Number(maiorAtivo.value || 0) / totalInvested) * 100 : 0;
   const diversification = typesCount <= 1 ? 'Baixa' : (typesCount === 2 ? 'Media' : 'Alta');
-  const riskClassification = percentHighRisk > 45 ? 'Alto' : (percentHighRisk >= 20 ? 'Medio' : 'Baixo');
+  const riskClassification = percentHighRisk > 45 ? 'Alto' : (percentHighRisk >= 20 ? 'Médio' : 'Baixo');
 
   return {
     totalInvested,
@@ -2894,7 +2909,7 @@ function gerarRecomendacoesAutomaticas(perfilInvestidor, ativos, metricas) {
     return [{
       tipo: 'informativo',
       titulo: 'Cadastre seus primeiros ativos',
-      descricao: 'Cadastre seus primeiros ativos para receber recomendacoes automaticas.',
+      descricao: 'Cadastre seus primeiros ativos para receber recomendações automáticas.',
       prioridade: 'media',
     }];
   }
@@ -2911,51 +2926,51 @@ function gerarRecomendacoesAutomaticas(perfilInvestidor, ativos, metricas) {
   };
 
   if (!perfilInvestidor) {
-    adicionar('informativo', 'Responda o questionario de perfil', 'O perfil do investidor ajuda o sistema a comparar sua carteira com sua tolerancia a risco.', 'media');
+    adicionar('informativo', 'Responda o questionário de perfil', 'O perfil do investidor ajuda o sistema a comparar sua carteira com sua tolerância a risco.', 'media');
   }
 
-  if (m.score < 40) adicionar('alerta', 'Carteira desorganizada', 'O score indica que sua carteira precisa de ajustes importantes, principalmente em diversificacao, concentracao e alinhamento com o seu perfil.', 'alta');
-  else if (m.score <= 59) adicionar('melhoria', 'Carteira fragil', 'Sua carteira possui alguns pontos de atencao. Vale revisar concentracao, quantidade de ativos e distribuicao entre categorias.', 'alta');
-  else if (m.score <= 79) adicionar('melhoria', 'Carteira razoavel', 'Sua carteira ja possui uma estrutura inicial, mas ainda existem melhorias possiveis para reduzir riscos e aumentar equilibrio.', 'media');
+  if (m.score < 40) adicionar('alerta', 'Carteira desorganizada', 'O score indica que sua carteira precisa de ajustes importantes, principalmente em diversificação, concentração e alinhamento com o seu perfil.', 'alta');
+  else if (m.score <= 59) adicionar('melhoria', 'Carteira frágil', 'Sua carteira possui alguns pontos de atenção. Vale revisar concentração, quantidade de ativos e distribuição entre categorias.', 'alta');
+  else if (m.score <= 79) adicionar('melhoria', 'Carteira razoável', 'Sua carteira já possui uma estrutura inicial, mas ainda existem melhorias possíveis para reduzir riscos e aumentar equilíbrio.', 'media');
   else adicionar('positivo', 'Carteira bem estruturada', 'Sua carteira apresenta boa estrutura inicial, mas ainda deve ser acompanhada e rebalanceada com o tempo.', 'baixa');
 
-  if (m.assetsCount === 1) adicionar('alerta', 'Carteira concentrada em apenas um ativo', 'Sua carteira depende de um unico investimento. Isso aumenta o risco de concentracao.', 'alta');
-  else if (m.assetsCount < 3) adicionar('melhoria', 'Poucos ativos cadastrados', 'Considere adicionar mais ativos para melhorar a diversificacao.', 'media');
+  if (m.assetsCount === 1) adicionar('alerta', 'Carteira concentrada em apenas um ativo', 'Sua carteira depende de um único investimento. Isso aumenta o risco de concentração.', 'alta');
+  else if (m.assetsCount < 3) adicionar('melhoria', 'Poucos ativos cadastrados', 'Considere adicionar mais ativos para melhorar a diversificação.', 'media');
 
-  if (m.typesCount === 1) adicionar('alerta', 'Baixa diversificacao entre categorias', 'Sua carteira esta concentrada em apenas uma classe de investimento.', 'alta');
-  else if (m.typesCount === 2) adicionar('melhoria', 'Diversificacao ainda limitada', 'Sua carteira possui duas categorias. Avalie se faz sentido incluir outras classes conforme seu perfil.', 'media');
-  if (m.percentFixedIncome === 0) adicionar('melhoria', 'Ausencia de renda fixa', 'Voce nao possui ativos defensivos cadastrados. Renda fixa pode ajudar na estabilidade e liquidez da carteira.', 'media');
-  if (m.percentVariableIncome >= 99.9) adicionar('melhoria', 'Carteira totalmente exposta a renda variavel', 'Sua carteira esta totalmente em ativos que podem oscilar mais. Avalie se isso esta alinhado ao seu perfil.', 'media');
+  if (m.typesCount === 1) adicionar('alerta', 'Baixa diversificação entre categorias', 'Sua carteira está concentrada em apenas uma classe de investimento.', 'alta');
+  else if (m.typesCount === 2) adicionar('melhoria', 'Diversificação ainda limitada', 'Sua carteira possui duas categorias. Avalie se faz sentido incluir outras classes conforme seu perfil.', 'media');
+  if (m.percentFixedIncome === 0) adicionar('melhoria', 'Ausência de renda fixa', 'Você não possui ativos defensivos cadastrados. Renda fixa pode ajudar na estabilidade e liquidez da carteira.', 'media');
+  if (m.percentVariableIncome >= 99.9) adicionar('melhoria', 'Carteira totalmente exposta a renda variável', 'Sua carteira está totalmente em ativos que podem oscilar mais. Avalie se isso está alinhado ao seu perfil.', 'media');
 
-  if (m.maxConcentrationPercent > 50) adicionar('alerta', 'Alta concentracao em um unico ativo', `O ativo ${m.topConcentrationAsset} representa mais de 50% da carteira. Isso pode deixar sua carteira dependente demais de um unico investimento.`, 'alta');
-  else if (m.maxConcentrationPercent >= 35) adicionar('melhoria', 'Concentracao relevante', `O ativo ${m.topConcentrationAsset} representa uma parcela importante da carteira. Acompanhe para evitar excesso de concentracao.`, 'media');
+  if (m.maxConcentrationPercent > 50) adicionar('alerta', 'Alta concentração em um único ativo', `O ativo ${m.topConcentrationAsset} representa mais de 50% da carteira. Isso pode deixar sua carteira dependente demais de um único investimento.`, 'alta');
+  else if (m.maxConcentrationPercent >= 35) adicionar('melhoria', 'Concentração relevante', `O ativo ${m.topConcentrationAsset} representa uma parcela importante da carteira. Acompanhe para evitar excesso de concentração.`, 'media');
 
-  if (m.percentCrypto > 30) adicionar('alerta', 'Exposicao elevada em cripto', 'Criptomoedas sao ativos de alta volatilidade. Uma exposicao acima de 30% pode aumentar bastante o risco da carteira.', 'alta');
+  if (m.percentCrypto > 30) adicionar('alerta', 'Exposição elevada em cripto', 'Criptomoedas são ativos de alta volatilidade. Uma exposição acima de 30% pode aumentar bastante o risco da carteira.', 'alta');
   if (perfilInvestidor?.perfil && ['Conservador severo', 'Conservador moderado'].includes(perfilInvestidor.perfil) && m.percentCrypto > 10) {
-    adicionar('alerta', 'Cripto acima do recomendado para perfil conservador', 'Seu perfil indica maior cautela com risco, mas sua carteira possui exposicao relevante em criptomoedas.', 'alta');
+    adicionar('alerta', 'Cripto acima do recomendado para perfil conservador', 'Seu perfil indica maior cautela com risco, mas sua carteira possui exposição relevante em criptomoedas.', 'alta');
   }
   if (perfilInvestidor?.perfil === 'Moderado' && m.percentCrypto > 20) {
-    adicionar('melhoria', 'Cripto em nivel elevado para perfil moderado', 'Para um perfil moderado, pode ser interessante manter cripto em uma parcela mais controlada da carteira.', 'media');
+    adicionar('melhoria', 'Cripto em nível elevado para perfil moderado', 'Para um perfil moderado, pode ser interessante manter cripto em uma parcela mais controlada da carteira.', 'media');
   }
 
-  if (m.percentHighRisk > 50) adicionar('alerta', 'Exposicao elevada a ativos de alto risco', 'Mais da metade da carteira esta em ativos de alto risco. Isso pode gerar oscilacoes maiores.', 'alta');
+  if (m.percentHighRisk > 50) adicionar('alerta', 'Exposição elevada a ativos de alto risco', 'Mais da metade da carteira está em ativos de alto risco. Isso pode gerar oscilações maiores.', 'alta');
   if (perfilInvestidor?.perfil && ['Conservador severo', 'Conservador moderado'].includes(perfilInvestidor.perfil) && m.percentHighRisk > 25) {
-    adicionar('alerta', 'Carteira desalinhada com perfil conservador', 'Seu perfil indica baixa tolerancia a risco, mas sua carteira possui alta exposicao a ativos arriscados.', 'alta');
+    adicionar('alerta', 'Carteira desalinhada com perfil conservador', 'Seu perfil indica baixa tolerância a risco, mas sua carteira possui alta exposição a ativos arriscados.', 'alta');
   }
   if (perfilInvestidor?.perfil === 'Alto risco' && m.percentHighRisk < 20) {
-    adicionar('informativo', 'Carteira mais defensiva que o seu perfil', 'Seu perfil aceita mais risco, mas sua carteira esta bastante defensiva. Isso nao e necessariamente ruim, mas pode limitar potencial de crescimento.', 'baixa');
+    adicionar('informativo', 'Carteira mais defensiva que o seu perfil', 'Seu perfil aceita mais risco, mas sua carteira está bastante defensiva. Isso não é necessariamente ruim, mas pode limitar potencial de crescimento.', 'baixa');
   }
 
-  if (m.percentDailyLiquidity < 20) adicionar('melhoria', 'Baixa liquidez', 'Pouca parte da carteira possui liquidez diaria. Ter uma parcela com resgate rapido pode ajudar em imprevistos.', 'media');
+  if (m.percentDailyLiquidity < 20) adicionar('melhoria', 'Baixa liquidez', 'Pouca parte da carteira possui liquidez diária. Ter uma parcela com resgate rápido pode ajudar em imprevistos.', 'media');
   if (perfilInvestidor?.perfil && ['Conservador severo', 'Conservador moderado'].includes(perfilInvestidor.perfil) && m.percentDailyLiquidity < 40) {
     adicionar('melhoria', 'Liquidez baixa para perfil conservador', 'Perfis conservadores geralmente se beneficiam de maior liquidez e previsibilidade.', 'media');
   }
 
-  if (perfilInvestidor?.perfil === 'Conservador severo') adicionar('informativo', 'Direcao para perfil conservador severo', 'Priorize seguranca, liquidez e baixa volatilidade, evitando concentracao em ativos arriscados.', 'baixa');
-  if (perfilInvestidor?.perfil === 'Conservador moderado') adicionar('informativo', 'Direcao para perfil conservador moderado', 'Busque equilibrio com predominancia de ativos defensivos e pequenas exposicoes em renda variavel.', 'baixa');
-  if (perfilInvestidor?.perfil === 'Moderado') adicionar('informativo', 'Direcao para perfil moderado', 'Mantenha equilibrio entre renda fixa, FIIs e acoes, controlando concentracao por ativo.', 'baixa');
-  if (perfilInvestidor?.perfil === 'Medio-alto risco') adicionar('informativo', 'Direcao para perfil medio-alto risco', 'Voce pode aceitar mais oscilacao, mas diversificacao continua essencial para reduzir risco especifico.', 'baixa');
-  if (perfilInvestidor?.perfil === 'Alto risco') adicionar('informativo', 'Direcao para perfil alto risco', 'Maior exposicao a renda variavel pode fazer sentido, sem concentrar demais em um unico ativo ou em cripto.', 'baixa');
+  if (perfilInvestidor?.perfil === 'Conservador severo') adicionar('informativo', 'Direção para perfil conservador severo', 'Priorize segurança, liquidez e baixa volatilidade, evitando concentração em ativos arriscados.', 'baixa');
+  if (perfilInvestidor?.perfil === 'Conservador moderado') adicionar('informativo', 'Direção para perfil conservador moderado', 'Busque equilíbrio com predominância de ativos defensivos e pequenas exposições em renda variável.', 'baixa');
+  if (perfilInvestidor?.perfil === 'Moderado') adicionar('informativo', 'Direção para perfil moderado', 'Mantenha equilíbrio entre renda fixa, FIIs e ações, controlando concentração por ativo.', 'baixa');
+  if (perfilInvestidor?.perfil === 'Médio-alto risco') adicionar('informativo', 'Direção para perfil médio-alto risco', 'Você pode aceitar mais oscilação, mas a diversificação continua essencial para reduzir risco específico.', 'baixa');
+  if (perfilInvestidor?.perfil === 'Alto risco') adicionar('informativo', 'Direção para perfil alto risco', 'Maior exposição a renda variável pode fazer sentido, sem concentrar demais em um único ativo ou em cripto.', 'baixa');
 
   const ordemPrioridade = { alta: 1, media: 2, baixa: 3 };
   return recomendacoes
@@ -2982,7 +2997,7 @@ function renderizarRecomendacoes() {
   try {
     const recomendacoes = gerarRecomendacoesAutomaticas(state.perfilInvestidor, state.assets, state.portfolioMetrics);
     if (!recomendacoes.length) {
-      list.innerHTML = '<div class="recommendation-card recommendation-info priority-low"><div class="recommendation-icon">i</div><span class="recommendation-badge">Info</span><strong>Sem recomendacoes no momento</strong><p>Adicione mais dados para melhorar a analise automatica.</p><small>Prioridade: baixa</small></div>';
+      list.innerHTML = '<div class="recommendation-card recommendation-info priority-low"><div class="recommendation-icon">i</div><span class="recommendation-badge">Info</span><strong>Sem recomendações no momento</strong><p>Adicione mais dados para melhorar a análise automática.</p><small>Prioridade: baixa</small></div>';
       return;
     }
     list.innerHTML = recomendacoes.map((item) => {
@@ -2998,7 +3013,7 @@ function renderizarRecomendacoes() {
     `;
     }).join('');
   } catch (_error) {
-    list.innerHTML = '<div class="recommendation-card recommendation-info priority-medium"><div class="recommendation-icon">!</div><span class="recommendation-badge">Info</span><strong>Recomendacoes indisponiveis</strong><p>Nao foi possivel gerar recomendacoes no momento.</p><small>Prioridade: media</small></div>';
+    list.innerHTML = '<div class="recommendation-card recommendation-info priority-medium"><div class="recommendation-icon">!</div><span class="recommendation-badge">Info</span><strong>Recomendações indisponíveis</strong><p>Não foi possível gerar recomendações no momento.</p><small>Prioridade: media</small></div>';
   }
 }
 
@@ -3158,9 +3173,9 @@ document.getElementById('simulationForm').addEventListener('submit', async (even
   const monthlyRatePercent = Number(document.getElementById('monthlyRatePercent').value);
   const months = Number(document.getElementById('months').value);
 
-  if (!simulationGoal) return setMessage(result, 'Informe o objetivo da simulacao.', 'error');
+  if (!simulationGoal) return setMessage(result, 'Informe o objetivo da simulação.', 'error');
   if (initialAmount < 0 || recurringContribution < 0 || monthlyRatePercent < 0 || targetAmount < 0 || months <= 0) {
-    return setMessage(result, 'Valores invalidos na simulacao. Verifique os campos.', 'error');
+    return setMessage(result, 'Valores inválidos na simulação. Verifique os campos.', 'error');
   }
 
   result.className = 'simulation-loading';
@@ -3193,8 +3208,8 @@ document.getElementById('simulationForm').addEventListener('submit', async (even
     const statusClasse = data.reachedTarget ? 'simulation-status-ok' : 'simulation-status-warn';
     const mesesFormatados = `${months} ${months === 1 ? 'mes' : 'meses'}`;
     const diagnostico = data.reachedTarget
-      ? 'A simulacao indica que o plano atual e suficiente para atingir o objetivo dentro do prazo informado.'
-      : 'A simulacao indica que o objetivo ainda nao fecha com os parametros atuais. Revise aporte mensal, prazo ou taxa esperada.';
+      ? 'A simulação indica que o plano atual é suficiente para atingir o objetivo dentro do prazo informado.'
+      : 'A simulação indica que o objetivo ainda não fecha com os parâmetros atuais. Revise aporte mensal, prazo ou taxa esperada.';
     result.innerHTML = `
       <div class="simulation-result-header">
         <div>
@@ -3202,20 +3217,20 @@ document.getElementById('simulationForm').addEventListener('submit', async (even
           <h3>${simulationGoal}</h3>
           <p>Horizonte de ${mesesFormatados} com taxa mensal de ${formatarPercentual(monthlyRatePercent)}.</p>
         </div>
-        <span class="simulation-status ${statusClasse}">${data.reachedTarget ? 'Objetivo alcancado' : 'Ajuste necessario'}</span>
+        <span class="simulation-status ${statusClasse}">${data.reachedTarget ? 'Objetivo alcançado' : 'Ajuste necessário'}</span>
       </div>
       <div class="simulation-hero-number">
         <span>Resultado final estimado</span>
         <strong>${formatCurrency(data.finalAmount)}</strong>
       </div>
       <div class="simulation-progress">
-        <div class="simulation-progress-top"><span>Progresso ate a meta</span><strong>${formatarPercentual(progresso)}</strong></div>
+        <div class="simulation-progress-top"><span>Progresso até a meta</span><strong>${formatarPercentual(progresso)}</strong></div>
         <div class="simulation-progress-bar"><div style="width:${progresso}%"></div></div>
       </div>
       <div class="simulation-kpis">
         <div><span>Total aportado</span><strong>${formatCurrency(data.totalContributed)}</strong></div>
         <div><span>Rendimento estimado</span><strong>${formatCurrency(data.estimatedReturn)}</strong></div>
-        <div><span>Diferenca para objetivo</span><strong>${formatCurrency(data.targetDifference)}</strong></div>
+        <div><span>Diferença para objetivo</span><strong>${formatCurrency(data.targetDifference)}</strong></div>
       </div>
       <div class="simulation-diagnosis ${statusClasse}">
         <span>Diagnostico</span>

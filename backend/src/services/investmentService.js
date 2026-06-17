@@ -1,10 +1,10 @@
-﻿function isValidNonNegativeNumber(value) {
+function isValidNonNegativeNumber(value) {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0;
 }
 
 function calculateInvestmentRate(monthlyIncome, monthlyContribution) {
   if (!isValidNonNegativeNumber(monthlyIncome) || !isValidNonNegativeNumber(monthlyContribution)) {
-    throw new Error('Renda mensal e aporte mensal devem ser numeros validos e nao negativos.');
+    throw new Error('Renda mensal e aporte mensal devem ser números válidos e não negativos.');
   }
 
   if (monthlyIncome <= 0) {
@@ -19,7 +19,7 @@ function calculateCompoundInterest(initialAmount, recurringContribution, monthly
   const allValid = inputs.every(isValidNonNegativeNumber);
 
   if (!allValid) {
-    throw new Error('Os valores da simulacao devem ser numeros validos e nao negativos.');
+    throw new Error('Os valores da simulação devem ser números válidos e não negativos.');
   }
 
   if (months <= 0) {

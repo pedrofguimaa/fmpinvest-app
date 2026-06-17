@@ -37,7 +37,7 @@ describe('simulationService', () => {
       monthlyRatePercent: 1,
       months: 10,
       targetAmount: 1000,
-    })).toThrow('Valores da simulacao devem ser numeros nao negativos.');
+    })).toThrow('Valores da simulação devem ser números não negativos.');
   });
 
   test('erro para meses igual a zero', () => {

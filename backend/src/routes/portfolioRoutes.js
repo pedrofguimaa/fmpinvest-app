@@ -11,17 +11,17 @@ const router = express.Router();
 
 function validarAtivo(asset = {}) {
   if (!String(asset.categoria || asset.category || '').trim()) {
-    throw new Error('Categoria do ativo e obrigatoria.');
+    throw new Error('Categoria do ativo é obrigatória.');
   }
   if (!String(asset.nome || asset.name || '').trim()) {
-    throw new Error('Nome do ativo e obrigatorio.');
+    throw new Error('Nome do ativo é obrigatório.');
   }
   const valorInvestido = Number(asset.valorInvestido ?? asset.value);
   if (!(valorInvestido > 0)) {
     throw new Error('Valor investido deve ser maior que zero.');
   }
   if (!String(asset.risco || asset.risk || '').trim()) {
-    throw new Error('Risco do ativo e obrigatorio.');
+    throw new Error('Risco do ativo é obrigatório.');
   }
 }
 
@@ -51,7 +51,7 @@ router.put('/api/portfolio/assets/:id', async (req, res, next) => {
     const asset = req.body || {};
     validarAtivo(asset);
     const { updated, asset: atualizado } = await atualizarAtivoPorId(id, asset);
-    if (!updated) return res.status(404).json({ error: 'Ativo nao encontrado.' });
+    if (!updated) return res.status(404).json({ error: 'Ativo não encontrado.' });
     return res.json({ asset: atualizado });
   } catch (error) {
     next(error);
@@ -62,7 +62,7 @@ router.delete('/api/portfolio/assets/:id', async (req, res, next) => {
   try {
     const { id } = req.params;
     const { removed } = await removerAtivoPorId(id);
-    if (!removed) return res.status(404).json({ error: 'Ativo nao encontrado.' });
+    if (!removed) return res.status(404).json({ error: 'Ativo não encontrado.' });
     return res.json({ message: 'Ativo removido com sucesso.' });
   } catch (error) {
     next(error);

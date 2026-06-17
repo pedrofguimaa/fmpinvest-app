@@ -62,7 +62,7 @@ function diversifiedAssets() {
     { name: 'Tesouro Selic', type: 'renda fixa', value: 3000, risk: 'baixo', liquidity: 'diaria', objective: 'reserva' },
     { name: 'CDB Banco', type: 'renda fixa', value: 2000, risk: 'baixo', liquidity: 'mensal', objective: 'reserva' },
     { name: 'PETR4', type: 'acao', value: 2000, risk: 'medio', liquidity: 'diaria', objective: 'crescimento' },
-    { name: 'IVVB11', type: 'etf', value: 1500, risk: 'medio', liquidity: 'diaria', objective: 'diversificacao' },
+    { name: 'IVVB11', type: 'etf', value: 1500, risk: 'medio', liquidity: 'diaria', objective: 'diversificação' },
     { name: 'MXRF11', type: 'fundo imobiliario', value: 1500, risk: 'medio', liquidity: 'diaria', objective: 'renda' },
     { name: 'BTC', type: 'cripto', value: 500, risk: 'alto', liquidity: 'diaria', objective: 'especulacao' },
   ];
@@ -99,7 +99,7 @@ Given('informa os dados do perfil financeiro:', function (table) {
   this.profilePayload = profileFromTable(table);
 });
 
-When('ela solicita a analise do perfil', function () {
+When('ela solicita a análise do perfil', function () {
   this.profileAnalysis = analyzeProfile({
     ...this.profilePayload,
     age: parseValue(this.profilePayload.age),
@@ -121,13 +121,13 @@ Then('deve classificar o perfil principal como {string}', function (investorProf
   assert.strictEqual(this.profileAnalysis.investorScore, 23);
 });
 
-Then('deve calcular taxa de investimento {int}, renda disponivel {int} e taxa de gastos {int}', function (investmentRate, availableIncome, expenseRate) {
+Then('deve calcular taxa de investimento {int}, renda disponível {int} e taxa de gastos {int}', function (investmentRate, availableIncome, expenseRate) {
   assert.strictEqual(this.profileAnalysis.investmentRate, investmentRate);
   assert.strictEqual(this.profileAnalysis.availableIncome, availableIncome);
   assert.strictEqual(this.profileAnalysis.expenseRate, expenseRate);
 });
 
-Then('deve informar reserva de emergencia {string} com {int} meses cobertos', function (status, monthsCovered) {
+Then('deve informar reserva de emergência {string} com {int} meses cobertos', function (status, monthsCovered) {
   assert.strictEqual(this.profileAnalysis.emergencyReserveStatus, status);
   assert.strictEqual(this.profileAnalysis.emergencyReserveMonths, monthsCovered);
 });
@@ -155,17 +155,17 @@ Then('o sistema deve calcular total investido {int} com {int} ativos e {int} tip
   assert.strictEqual(this.portfolioMetrics.typesCount, typesCount);
 });
 
-Then('deve apontar {string} como maior concentracao com {float} por cento', function (assetName, maxConcentrationPercent) {
+Then('deve apontar {string} como maior concentração com {float} por cento', function (assetName, maxConcentrationPercent) {
   assert.strictEqual(this.portfolioMetrics.topConcentrationAsset, assetName);
   assert.strictEqual(this.portfolioMetrics.maxConcentrationPercent, maxConcentrationPercent);
 });
 
-Then('deve classificar a diversificacao como {string} e o risco como {string}', function (diversification, riskClassification) {
+Then('deve classificar a diversificação como {string} e o risco como {string}', function (diversification, riskClassification) {
   assert.strictEqual(this.portfolioMetrics.diversification, diversification);
   assert.strictEqual(this.portfolioMetrics.riskClassification, riskClassification);
 });
 
-Then('deve calcular {float} por cento em renda fixa, {float} em renda variavel e {float} em liquidez diaria', function (fixedIncome, variableIncome, dailyLiquidity) {
+Then('deve calcular {float} por cento em renda fixa, {float} em renda variável e {float} em liquidez diária', function (fixedIncome, variableIncome, dailyLiquidity) {
   assert.strictEqual(this.portfolioMetrics.percentFixedIncome, fixedIncome);
   assert.strictEqual(this.portfolioMetrics.percentVariableIncome, variableIncome);
   assert.strictEqual(this.portfolioMetrics.percentDailyLiquidity, dailyLiquidity);
@@ -182,14 +182,14 @@ Given('que Ana tem perfil moderado e carteira diversificada analisada', function
   this.portfolioMetrics = calculatePortfolioMetrics(this.assets, this.profileAnalysis.investorProfile);
 });
 
-When('ela solicita recomendacoes automaticas', function () {
+When('ela solicita recomendações automáticas', function () {
   this.recommendations = generateRecommendations({
     profileAnalysis: this.profileAnalysis,
     portfolioMetrics: this.portfolioMetrics,
   });
 });
 
-When('solicita recomendacoes automaticas', function () {
+When('solicita recomendações automáticas', function () {
   this.recommendations = generateRecommendations({
     profileAnalysis: this.profileAnalysis,
     portfolioMetrics: this.portfolioMetrics,
@@ -197,7 +197,7 @@ When('solicita recomendacoes automaticas', function () {
 });
 
 When(
-  'simula a meta financeira com valor inicial {int}, aporte {int}, taxa mensal {int}, periodo {int} e meta {int}',
+  'simula a meta financeira com valor inicial {int}, aporte {int}, taxa mensal {int}, período {int} e meta {int}',
   function (initialAmount, recurringContribution, monthlyRatePercent, months, targetAmount) {
     this.simulation = simulateCompoundInterest({
       initialAmount,
@@ -209,7 +209,7 @@ When(
   }
 );
 
-Then('o sistema deve recomendar que a carteira esta bem estruturada', function () {
+Then('o sistema deve recomendar que a carteira está bem estruturada', function () {
   assert(this.recommendations.some((item) => item.includes('Carteira bem estruturada')));
 });
 
@@ -219,7 +219,7 @@ Then('deve projetar valor final {float}, total aportado {int} e rendimento {floa
   assert.strictEqual(this.simulation.estimatedReturn, estimatedReturn);
 });
 
-Then('deve informar diferenca para meta {float} e meta nao atingida', function (targetDifference) {
+Then('deve informar diferença para meta {float} e meta não atingida', function (targetDifference) {
   assert.strictEqual(this.simulation.targetDifference, targetDifference);
   assert.strictEqual(this.simulation.reachedTarget, false);
 });
@@ -234,7 +234,7 @@ Given('preenche um perfil financeiro valido', function () {
   this.profilePayload = validProfilePayload();
 });
 
-When('ela gera a analise do perfil', function () {
+When('ela gera a análise do perfil', function () {
   this.profileAnalysis = analyzeProfile(this.profilePayload);
 });
 
@@ -247,7 +247,7 @@ When('cadastra uma carteira inicial com ativos variados', async function () {
 
 When('edita o ativo {string} para valor {int}', async function (assetName, value) {
   const asset = this.assets.find((item) => item.name === assetName);
-  assert(asset, `Ativo ${assetName} deveria existir para edicao.`);
+  assert(asset, `Ativo ${assetName} deveria existir para edição.`);
 
   const { updated, asset: updatedAsset } = await atualizarAtivoPorId(asset.id, {
     ...asset,
@@ -260,7 +260,7 @@ When('edita o ativo {string} para valor {int}', async function (assetName, value
 
 When('remove o ativo {string} da carteira', async function (assetName) {
   const asset = this.assets.find((item) => item.name === assetName);
-  assert(asset, `Ativo ${assetName} deveria existir para remocao.`);
+  assert(asset, `Ativo ${assetName} deveria existir para remoção.`);
 
   const { removed } = await removerAtivoPorId(asset.id);
   assert.strictEqual(removed, true);
@@ -272,7 +272,7 @@ When('consulta a carteira persistida', async function () {
   assert(this.assets.length > 0, 'A carteira persistida deveria conter ativos.');
 });
 
-When('visualiza as metricas e graficos da carteira', function () {
+When('visualiza as métricas e gráficos da carteira', function () {
   this.portfolioMetrics = calculatePortfolioMetrics(this.assets, this.profileAnalysis.investorProfile);
   this.chartData = {
     categoryLabels: [...new Set(this.assets.map((asset) => asset.type))],
@@ -282,7 +282,7 @@ When('visualiza as metricas e graficos da carteira', function () {
 });
 
 When(
-  'simula uma meta financeira viavel com valor inicial {int}, aporte {int}, taxa mensal {int}, periodo {int} e meta {int}',
+  'simula uma meta financeira viavel com valor inicial {int}, aporte {int}, taxa mensal {int}, período {int} e meta {int}',
   function (initialAmount, recurringContribution, monthlyRatePercent, months, targetAmount) {
     this.simulation = simulateCompoundInterest({
       initialAmount,
@@ -328,10 +328,10 @@ When('pergunta ao chatbot {string}', async function (question) {
 
 Then('a jornada completa deve finalizar sem erros', function () {
   assert.strictEqual(this.error, null);
-  assert(this.profileAnalysis, 'A analise do perfil deveria existir.');
-  assert(this.portfolioMetrics, 'As metricas da carteira deveriam existir.');
-  assert(this.recommendations, 'As recomendacoes deveriam existir.');
-  assert(this.simulation, 'A simulacao deveria existir.');
+  assert(this.profileAnalysis, 'A análise do perfil deveria existir.');
+  assert(this.portfolioMetrics, 'As métricas da carteira deveriam existir.');
+  assert(this.recommendations, 'As recomendações deveriam existir.');
+  assert(this.simulation, 'A simulação deveria existir.');
   assert(this.chatbotAnswer, 'A resposta do chatbot deveria existir.');
 });
 
@@ -343,7 +343,7 @@ Then('a carteira final deve ter {int} ativos persistidos', function (assetsCount
 Then('as metricas devem conter total investido {int} e score acima de {int}', function (totalInvested, scoreLimit) {
   assert.strictEqual(this.portfolioMetrics.totalInvested, totalInvested);
   assert(this.portfolioMetrics.score > scoreLimit, `Score esperado acima de ${scoreLimit}.`);
-  assert(this.chartData.categoryLabels.length >= 3, 'Os graficos deveriam receber categorias da carteira.');
+  assert(this.chartData.categoryLabels.length >= 3, 'Os gráficos deveriam receber categorias da carteira.');
   assert.strictEqual(this.chartData.totalInvested, totalInvested);
 });
 
@@ -363,8 +363,8 @@ Then('o chatbot deve responder considerando perfil, metricas e ativos', function
   assert(this.chatbotRequest, 'A chamada simulada ao chatbot deveria ter sido capturada.');
 
   const systemMessage = this.chatbotRequest.messages.find((message) => message.role === 'system');
-  assert(systemMessage.content.includes('Perfil disponivel'));
-  assert(systemMessage.content.includes('Metricas disponiveis'));
+  assert(systemMessage.content.includes('Perfil disponível'));
+  assert(systemMessage.content.includes('Métricas disponíveis'));
   assert(systemMessage.content.includes('Quantidade de ativos cadastrados: 5'));
 });
 
@@ -389,11 +389,11 @@ When('ele envia os dados do perfil com aporte mensal {int}', function (monthlyCo
 });
 
 Then('o sistema deve recusar o perfil com a mensagem {string}', function (message) {
-  assert(this.error, 'Era esperado que o perfil invalido gerasse erro.');
+  assert(this.error, 'Era esperado que o perfil inválido gerasse erro.');
   assert.strictEqual(this.error.message, message);
 });
 
-Given('que um usuario conservador quer avaliar sua carteira', function () {
+Given('que um usuário conservador quer avaliar sua carteira', function () {
   resetWorld(this);
   this.profileAnalysis = analyzeProfile(validProfilePayload({
     riskTolerance: 'baixa',
@@ -411,7 +411,7 @@ When('ele cadastra apenas o ativo {string} do tipo {string} com valor {int} e ri
   analyzePortfolioAndRecommendations(this);
 });
 
-Then('o sistema deve calcular carteira com {int} ativo, {int} tipo e concentracao de {int} por cento', function (assetsCount, typesCount, concentration) {
+Then('o sistema deve calcular carteira com {int} ativo, {int} tipo e concentração de {int} por cento', function (assetsCount, typesCount, concentration) {
   assert.strictEqual(this.portfolioMetrics.assetsCount, assetsCount);
   assert.strictEqual(this.portfolioMetrics.typesCount, typesCount);
   assert.strictEqual(this.portfolioMetrics.maxConcentrationPercent, concentration);
@@ -421,13 +421,13 @@ Then('deve indicar score abaixo de {int}', function (limit) {
   assert(this.portfolioMetrics.score < limit, `Score esperado abaixo de ${limit}, recebido ${this.portfolioMetrics.score}`);
 });
 
-Then('deve recomendar mais ativos, outras classes e reducao de concentracao', function () {
+Then('deve recomendar mais ativos, outras classes e redução de concentração', function () {
   assert(this.recommendations.some((item) => item.includes('Adicione mais ativos')));
   assert(this.recommendations.some((item) => item.includes('apenas um tipo de ativo')));
-  assert(this.recommendations.some((item) => item.includes('concentracao acima de 50%')));
+  assert(this.recommendations.some((item) => item.includes('concentração acima de 50%')));
 });
 
-Given('que um usuario nao possui reserva de emergencia completa', function () {
+Given('que um usuário nao possui reserva de emergência completa', function () {
   resetWorld(this);
   this.profileAnalysis = {
     investorProfile: 'moderado',
@@ -438,7 +438,7 @@ Given('que um usuario nao possui reserva de emergencia completa', function () {
   };
 });
 
-When('ele avalia uma carteira com pouca liquidez diaria', function () {
+When('ele avalia uma carteira com pouca liquidez diária', function () {
   this.assets = [
     { name: 'CDB Longo', type: 'renda fixa', value: 5000, risk: 'baixo', liquidity: 'vencimento', objective: 'reserva' },
     { name: 'Debenture', type: 'renda fixa', value: 3000, risk: 'medio', liquidity: 'vencimento', objective: 'renda' },
@@ -447,20 +447,20 @@ When('ele avalia uma carteira com pouca liquidez diaria', function () {
   analyzePortfolioAndRecommendations(this);
 });
 
-Then('o sistema deve calcular liquidez diaria abaixo de {int} por cento', function (limit) {
+Then('o sistema deve calcular liquidez diária abaixo de {int} por cento', function (limit) {
   assert(this.portfolioMetrics.percentDailyLiquidity < limit);
 });
 
-Then('deve recomendar aumento de ativos liquidos', function () {
-  assert(this.recommendations.some((item) => item.includes('pouca liquidez diaria')));
+Then('deve recomendar aumento de ativos líquidos', function () {
+  assert(this.recommendations.some((item) => item.includes('pouca liquidez diária')));
 });
 
-Given('que Ana esta no simulador de juros compostos', function () {
+Given('que Ana está no simulador de juros compostos', function () {
   resetWorld(this);
 });
 
 When(
-  'ela informa valor inicial {int}, aporte {int}, taxa mensal {int}, periodo {int} e meta {int}',
+  'ela informa valor inicial {int}, aporte {int}, taxa mensal {int}, período {int} e meta {int}',
   function (initialAmount, recurringContribution, monthlyRatePercent, months, targetAmount) {
     try {
       this.simulation = simulateCompoundInterest({
@@ -477,6 +477,6 @@ When(
 );
 
 Then('o sistema deve recusar a simulacao com a mensagem {string}', function (message) {
-  assert(this.error, 'Era esperado que a simulacao invalida gerasse erro.');
+  assert(this.error, 'Era esperado que a simulação inválida gerasse erro.');
   assert.strictEqual(this.error.message, message);
 });

@@ -1,4 +1,4 @@
-﻿function isValidPositiveNumber(value) {
+function isValidPositiveNumber(value) {
   return typeof value === 'number' && Number.isFinite(value) && value > 0;
 }
 
@@ -78,7 +78,7 @@ function evaluateInvestorSuitability({
 
 function analyzeEmergencyReserve(emergencyReserveAmount, monthlyExpense) {
   if (!isValidNonNegativeNumber(emergencyReserveAmount) || !isValidPositiveNumber(monthlyExpense)) {
-    throw new Error('Reserva de emergencia e gasto mensal devem ser valores validos.');
+    throw new Error('Reserva de emergência e gasto mensal devem ser valores válidos.');
   }
 
   const monthsCovered = emergencyReserveAmount / monthlyExpense;
@@ -110,13 +110,13 @@ function analyzeProfile(payload) {
     liquidityPreference,
   } = payload;
 
-  if (!String(userName || '').trim()) throw new Error('Nome do usuario e obrigatorio.');
-  if (!Number.isInteger(age) || age <= 0) throw new Error('Idade deve ser um numero inteiro maior que zero.');
+  if (!String(userName || '').trim()) throw new Error('Nome do usuário é obrigatório.');
+  if (!Number.isInteger(age) || age <= 0) throw new Error('Idade deve ser um número inteiro maior que zero.');
   if (!isValidPositiveNumber(monthlyIncome)) throw new Error('Renda mensal deve ser maior que zero.');
-  if (!isValidNonNegativeNumber(monthlyExpense)) throw new Error('Gasto mensal medio nao pode ser negativo.');
-  if (!isValidNonNegativeNumber(monthlyContribution)) throw new Error('Aporte mensal nao pode ser negativo.');
-  if (!isValidNonNegativeNumber(emergencyReserveAmount)) throw new Error('Reserva de emergencia nao pode ser negativa.');
-  if (!String(mainGoal || '').trim()) throw new Error('Objetivo financeiro principal e obrigatorio.');
+  if (!isValidNonNegativeNumber(monthlyExpense)) throw new Error('Gasto mensal médio não pode ser negativo.');
+  if (!isValidNonNegativeNumber(monthlyContribution)) throw new Error('Aporte mensal não pode ser negativo.');
+  if (!isValidNonNegativeNumber(emergencyReserveAmount)) throw new Error('Reserva de emergência não pode ser negativa.');
+  if (!String(mainGoal || '').trim()) throw new Error('Objetivo financeiro principal é obrigatório.');
   if (!Number.isInteger(goalMonths) || goalMonths <= 0) throw new Error('Prazo do objetivo deve ser maior que zero.');
 
   const investmentRate = (monthlyContribution / monthlyIncome) * 100;
@@ -140,10 +140,10 @@ function analyzeProfile(payload) {
   });
 
   const diagnosis = [];
-  if (expenseRate > 80) diagnosis.push('Seu orcamento esta apertado: gastos acima de 80% da renda.');
-  if (reserve.monthsCovered < 3) diagnosis.push('Sua reserva de emergencia esta baixa para o nivel de gastos atual.');
-  if (investmentRate < 10) diagnosis.push('Sua taxa de investimento esta abaixo de 10%; tente evoluir aportes aos poucos.');
-  if (diagnosis.length === 0) diagnosis.push('Seu perfil inicial esta consistente para continuar evoluindo a carteira.');
+  if (expenseRate > 80) diagnosis.push('Seu orçamento está apertado: gastos acima de 80% da renda.');
+  if (reserve.monthsCovered < 3) diagnosis.push('Sua reserva de emergência está baixa para o nível de gastos atual.');
+  if (investmentRate < 10) diagnosis.push('Sua taxa de investimento está abaixo de 10%; tente evoluir aportes aos poucos.');
+  if (diagnosis.length === 0) diagnosis.push('Seu perfil inicial está consistente para continuar evoluindo a carteira.');
 
   return {
     userName,
